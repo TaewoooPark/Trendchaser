@@ -9,7 +9,7 @@
   <img src="https://img.shields.io/badge/status-live-000000?style=flat-square&labelColor=000000&color=333333" alt="Status">
   &nbsp;
   <img src="https://img.shields.io/badge/Python_3.11+-000000?style=flat-square&logo=python&logoColor=white&labelColor=000000" alt="Python 3.11+">
-  <img src="https://img.shields.io/badge/Codex_%2B_GitHub_Actions-000000?style=flat-square&logo=openai&logoColor=white&labelColor=000000" alt="Codex + GitHub Actions">
+  <img src="https://img.shields.io/badge/Cloud_scheduled_sessions-000000?style=flat-square&labelColor=000000" alt="Cloud scheduled sessions">
   <img src="https://img.shields.io/badge/feedparser-000000?style=flat-square&labelColor=000000" alt="feedparser">
   <img src="https://img.shields.io/badge/trafilatura-000000?style=flat-square&labelColor=000000" alt="trafilatura">
   <img src="https://img.shields.io/badge/requests-000000?style=flat-square&labelColor=000000" alt="requests">
@@ -17,17 +17,20 @@
   <img src="https://img.shields.io/badge/lxml-000000?style=flat-square&labelColor=000000" alt="lxml">
   &nbsp;
   <img src="https://img.shields.io/badge/Telegram_HTML-000000?style=flat-square&logo=telegram&logoColor=white&labelColor=000000" alt="Telegram HTML">
-  <img src="https://img.shields.io/badge/Notion_API-000000?style=flat-square&logo=notion&logoColor=white&labelColor=000000" alt="Notion API">
   <img src="https://img.shields.io/badge/KakaoTalk_relay-000000?style=flat-square&logo=kakaotalk&logoColor=FEE500&labelColor=000000" alt="KakaoTalk relay">
   <img src="https://img.shields.io/badge/Obsidian_sync-000000?style=flat-square&logo=obsidian&logoColor=white&labelColor=000000" alt="Obsidian sync">
+  <img src="https://img.shields.io/badge/Notion_API-000000?style=flat-square&logo=notion&logoColor=white&labelColor=000000" alt="Notion API">
   &nbsp;
+  <img src="https://img.shields.io/badge/RSS_%2F_Atom-000000?style=flat-square&logo=rss&logoColor=white&labelColor=000000" alt="RSS / Atom">
+  <img src="https://img.shields.io/badge/GitHub_releases-000000?style=flat-square&logo=github&logoColor=white&labelColor=000000" alt="GitHub releases">
+  <img src="https://img.shields.io/badge/PyPI-000000?style=flat-square&logo=pypi&logoColor=white&labelColor=000000" alt="PyPI">
+  <img src="https://img.shields.io/badge/npm-000000?style=flat-square&logo=npm&logoColor=white&labelColor=000000" alt="npm">
   <img src="https://img.shields.io/badge/HuggingFace-000000?style=flat-square&logo=huggingface&logoColor=white&labelColor=000000" alt="HuggingFace">
   <img src="https://img.shields.io/badge/arXiv-000000?style=flat-square&logo=arxiv&logoColor=white&labelColor=000000" alt="arXiv">
-  <img src="https://img.shields.io/badge/GitHub_Trending-000000?style=flat-square&logo=github&logoColor=white&labelColor=000000" alt="GitHub Trending">
   <img src="https://img.shields.io/badge/Hacker_News-000000?style=flat-square&logo=ycombinator&logoColor=white&labelColor=000000" alt="Hacker News">
-  <img src="https://img.shields.io/badge/Semantic_Scholar-000000?style=flat-square&labelColor=000000" alt="Semantic Scholar">
-  <img src="https://img.shields.io/badge/OpenAlex-000000?style=flat-square&labelColor=000000" alt="OpenAlex">
-  <img src="https://img.shields.io/badge/RSS-000000?style=flat-square&logo=rss&logoColor=white&labelColor=000000" alt="RSS">
+  <img src="https://img.shields.io/badge/YouTube-000000?style=flat-square&logo=youtube&logoColor=white&labelColor=000000" alt="YouTube">
+  <img src="https://img.shields.io/badge/Bluesky-000000?style=flat-square&logo=bluesky&logoColor=white&labelColor=000000" alt="Bluesky">
+  <img src="https://img.shields.io/badge/X_following-000000?style=flat-square&logo=x&logoColor=white&labelColor=000000" alt="X following">
 </p>
 
 > *"Reading all of it is impossible. Reading none of it means missing the actual shifts."*
@@ -44,7 +47,7 @@
 > The actual live briefs are delivered to a public KakaoTalk open chat (anonymous join allowed):
 > **→ https://open.kakao.com/o/pfQMgHsi**
 >
-> The implementation source is private. This repo documents the design, sources, and pipeline.
+> The implementation source (PRISMA) is private. This repo documents the design, sources, and pipeline.
 
 ---
 
@@ -52,38 +55,43 @@
 
 1. [What you receive](#what-you-receive)
 2. [Why a prism?](#why-a-prism)
-3. [How it arrives](#how-it-arrives)
-4. [Architecture](#architecture)
-5. [Pipeline stages](#pipeline-stages)
-6. [Source catalog](#source-catalog)
-7. [Scoring formula](#scoring-formula)
-8. [Tech stack](#tech-stack)
-9. [Failure modes & resilience](#failure-modes--resilience)
-10. [Output format](#output-format)
-11. [Telemetry & validation](#telemetry--validation)
-12. [Design principles](#design-principles)
-13. [Releases](#releases)
-14. [Author](#author)
+3. [What counts as "new" — the interval model](#what-counts-as-new--the-interval-model)
+4. [How it arrives](#how-it-arrives)
+5. [Architecture](#architecture)
+6. [Pipeline stages](#pipeline-stages)
+7. [What keeps it from being wrong](#what-keeps-it-from-being-wrong)
+8. [Source catalog](#source-catalog)
+9. [When a channel dies — self-repair](#when-a-channel-dies--self-repair)
+10. [Scoring formula](#scoring-formula)
+11. [Tech stack](#tech-stack)
+12. [Failure modes & resilience](#failure-modes--resilience)
+13. [Output format](#output-format)
+14. [Telemetry & validation](#telemetry--validation)
+15. [Design principles](#design-principles)
+16. [Project status](#project-status)
+17. [Releases](#releases)
+18. [Author](#author)
 
 ---
 
 ## What you receive
 
-Four short news briefs a day, sent straight to your phone. Each topic is a compact card: headline, three or four labeled `▸` bullets, and source links. The website archive keeps the expanded `DETAIL` block for deeper context.
+Four times a day, a short news brief lands on your phone. It covers exactly one thing — **the AI and developer news that surfaced between the previous brief and this one.** Not "good posts from the last 24 hours", but "what changed since last time".
+
+One topic is one message: a headline, three or four one-sentence `▸` bullets, and two links. Briefs are written in Korean.
 
 ```
-<!-- TG-SPLIT -->
+[AI] Anthropic, 에이전트 SDK 정식 공개
 
-## [AI] Anthropic, 새 모델 SDK 공개
-
-▸ 무엇: Anthropic이 자체 에이전트 SDK를 정식 공개했다.
-▸ 새 점: 기존 API 위에서 도구 호출과 메모리를 한 단계 추상화했다.
-▸ 의의: agent workflow를 직접 엮던 팀의 glue code를 줄인다.
-▸ 다음 행동: 기존 tool-calling wrapper와 SDK 경계를 비교할 만하다.
+▸ 무엇: 도구 호출과 메모리를 한 단계 추상화한 공식 SDK가 나왔다.
+▸ 새 점: 기존 API 위에서 장기 실행 작업을 중단·재개할 수 있다.
+▸ 쓸모: 직접 짠 에이전트 루프를 걷어낼 수 있다.
 
 🔗 자세히: https://taewoopark.com/trendchaser/...
-🔗 원문: https://anthropic.com/news/...
+🔗 원문: https://www.anthropic.com/news/...
 ```
+
+The [web archive](https://taewoopark.com/trendchaser) keeps the same topic with three or four paragraphs of commentary and a source line stating when the item surfaced. There are only two sections: `[AI]` and `[Dev]`.
 
 You read it like a newspaper. You don't run anything.
 
@@ -95,386 +103,360 @@ A prism takes a single beam of white light, **disperses** it into the spectrum t
 
 Trendchaser is that second prism for your daily AI/dev feed.
 
+The beam that arrives every day is already too wide: lab announcements, developer-tool release notes, package registries, paper lists, Hacker News, curator newsletters, Korean and Chinese outlets, the X timeline. Trendchaser spreads all of it out, keeps only what surfaced since last time, and converges that into four short briefs a day.
+
 ```
    sources ──┐
    sources ──┤        ╱╲          ╲   ╱
    sources ──┼──────▶ ╱  ╲ ──────▶ ╲ ╱ ──▶  brief
    sources ──┤       ╱    ╲        ╳
    sources ──┘      ╱──────╲      ╱ ╲
-                  disperse + score   converge
+              disperse + interval    converge
 ```
+
+---
+
+## What counts as "new" — the interval model
+
+This is the center of the 2026-12 revision. Freshness used to be judged with a fixed lookback window per slot (13 hours in the morning, 5 hours otherwise) plus a "published within 24 hours" cutoff. Now every brief has one **collection interval**, and only what surfaced inside it is news.
+
+- **Start** = the moment the previously *published* brief began collecting. This is a real record (`state/last_run.json`), not the slot timetable. If the previous run failed, the interval grows by that much (capped at 36 hours); with no record, a per-slot default applies (13 hours for the morning, 5 hours otherwise).
+- **Pass condition** = `start < surfaced_at ≤ now`.
+- **`surfaced_at`** is determined differently depending on what kind of channel it is.
+
+| Channel | Surfaced at |
+|---|---|
+| Direct feeds with minute-level publish times (blogs, releases, newsrooms) | publish time |
+| Rankings, aggregators, curation (Hacker News, trending lists, paper curation) | the time Trendchaser **first collected** it |
+| Lists with a date only, or no time at all (changelog pages, etc.) | first-collected time; excluded if the stated date is old |
+| Feeds that expose only a "last modified" time | first-collected time. Editing an old post today is not news |
+| Feeds where many entries share one timestamp (feed build time, bulk edits) | treated as having no time. Bulk-edit batches are not surfaced |
+
+First-collected times live in a small first-seen ledger. On the day a channel is attached, its whole existing list is registered as a baseline and nothing is surfaced as news. An item rejected once does not come back on a rerun of the same interval.
+
+The model closes three holes: a two-week-old post reappearing on a ranking site and being read as "just published"; an old document's modification time looking like a new publication; and a skipped run silently swallowing everything that happened in between.
+
+Nobody writes times by hand — neither a person nor the model. The time in each source line is written by a tool from the collection record.
 
 ---
 
 ## How it arrives
 
-Four slots a day, Korea time.
+Four slots a day (KST). A slot only decides volume and the file name; what gets in is decided by the interval model above.
 
-| Slot | When (KST) | Lookback window | Composition |
+| Slot | Time | Quota | Typical interval |
 |---|---|---|---|
-| **morning** | 10:00 | last 13h | up to 6 AI + 4 general |
-| **afternoon** | 14:00 | last 5h | up to 4 AI + 3 general |
-| **evening** | 18:00 | last 5h | up to 4 AI + 3 general |
-| **night** | 22:00 | last 5h | up to 4 AI + 3 general |
+| **morning** | 10:00 | up to AI 6 + Dev 4 | since 22:00 the previous day — the US/Europe day |
+| **afternoon** | 14:00 | up to AI 4 + Dev 3 | since 10:00 |
+| **evening** | 18:00 | up to AI 4 + Dev 3 | since 14:00 — the Asian close |
+| **night** | 22:00 | up to AI 4 + Dev 3 | since 18:00 — the US morning |
 
-Lookback windows are tuned to slot spacing so each story enters at most one brief. The quota is an upper bound, not padding pressure: if the fresh set is thin, the loop ships a shorter brief rather than filling with stale trending. Cumulative deduplication across 14 days of brief history kills repeats at source. Source failures are isolated — a 503 on one feed does not block the others.
+Quotas are ceilings, not targets. If little worth reporting surfaced inside the interval, the brief is shorter. It does try to reach a minimum of three topics, in this order: relax score thresholds → look for primary sources inside the interval via external search → (only if still short) take items from the 24 hours just before the interval, and only as many as are missing. If the interval really was quiet, it does not pad beyond three.
+
+Publishing order is **web → state → Telegram → vault → channel check**. If the web publish fails the interval start does not move, so the next run looks at the same interval again. A 14-day cumulative dedup keeps one event to one appearance. One dead channel never takes the others down.
 
 ---
 
 ## Architecture
 
-PRISMA-Codex runs the whole pipeline at each slot through GitHub Actions plus Codex auth — server-side, with no machine of the operator's switched on. The current loop has six macro stages plus validation/export/publish gates: fetch, deduplicate, enrich + shortlist, score + editorial review, write + postcheck, publish + deliver.
+A cloud scheduled session (Claude Code) runs the whole pipeline server-side every slot — the operator's computer can stay off. Deterministic Python handles collection, interval judgment, dedup, verification and publishing; the model only reads the candidates, picks, and writes. What the model writes has to pass two gates before it ships.
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/architecture-dark.svg">
-    <img alt="Trendchaser system architecture - 184 effective enabled channels, including the X follow-list counted per account, move through fetch, deduplicate, enrich, score, write, validate, publish, and deliver gates; state is persisted across main and claude/brief-stream, then sent to Telegram, KakaoTalk, Obsidian, the graph layer, and optional Notion archive." src="./assets/architecture.svg" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/flow-map-dark.svg">
+    <img alt="Trendchaser signal-flow node map. Four inputs (the channel list of 1,488 channels, dedicated collectors, the X following timeline of 164 accounts, and state carried from the previous run) converge on Collect, then pass the interval gate, topic filter, dedupe, source reading and shortlist. Curate and write produces [AI]/[Dev] topics; Verify checks source, time, link, evidence and numbers against what the run collected, and failing topics are fixed or dropped and re-verified. After the publish gate, publishing runs in order: web, state, Telegram (relayed to a KakaoTalk open chat), vault, channel check. The new interval start, seen items and the repaired channel list are carried into the next run." src="./assets/flow-map.svg" width="100%">
   </picture>
 </p>
 
 | # | Stage | What it does |
 |--:|---|---|
-| 1 | **Fetch** | 184 effective enabled channels polled in parallel when the X following fan-out is counted per account; 101 enabled config entries; each source best-effort, failures isolated |
-| 2 | **Deduplicate** | persistent 14-day state, cross-source batch dedup, brief-stream overlay, stray-branch overlay, semantic brief-history scan |
-| 3 | **Enrich + Shortlist** | body extraction for the top 45 candidates, then a deterministic 3x shortlist with source, aggregator, and trending caps |
-| 4 | **Score + Review** | 6-axis composite against `profile.md`, source-tier gates, stale-trending rules, hallucination/source verification loop |
-| 5 | **Write + Validate** | split topic cards for Telegram, web-only expanded detail blocks, `TC-SCORES`, and postcheck for freshness/time/verification records |
-| 6 | **Publish + Deliver** | `main` state update, ff-only `claude/brief-stream` publish, Obsidian/GraphRAG export, Telegram push → KakaoTalk relay, optional Notion archive |
+| 1 | **Collect** | Reads 1,488 channels and the dedicated collectors in parallel (about 2 minutes). Records each channel's outcome as `ok / empty / blocked / dead / error` |
+| 2 | **Interval gate** | Stamps every item with its surfaced time and drops whatever is outside the interval |
+| 3 | **Topic filter** | Posts from broad outlets pass only if they contain AI/dev vocabulary |
+| 4 | **Dedupe** | Within the run, and against the last 14 days of briefs by URL and title |
+| 5 | **Read sources** | Fetches and excerpts the source text of the top 60 |
+| 6 | **Shortlist** | Channel weight × signal, relevance, freshness and velocity produce a candidate pool of 3× the quota |
+| 7 | **Curate & write** | The session (model) reads the candidates, scores them, and writes `[AI]`/`[Dev]` topics |
+| 8 | **Verify** | Checks source, time, link, evidence and numbers against the collection record and the source text. Fix or drop, then again (max 3) |
+| 9 | **Publish gate** | Compares the ledger with the brief, offline. Any failure means nothing ships |
+| 10–13 | **Publish** | web (`briefs.json`) → state (`main`) → Telegram → KakaoTalk relay → Obsidian vault |
+| 14 | **Channel check** | Repair → replace → (last resort) disable dead channels. Applies from the next run |
 
-Two-branch publish strategy: `state/seen.json` lives on `main` (the next run reads latest dedup state); briefs, raw snapshots, Obsidian notes, graph layers, and `briefs.json` accumulate on `claude/brief-stream` so Obsidian and the website can follow that branch.
+Two-branch publishing: code, config, `state/seen.json` and `state/last_run.json` live on `main` (so the next run sees the latest dedup state and interval start); briefs, collection records, verification ledgers, Obsidian notes, graph layers and `briefs.json` accumulate on `claude/brief-stream`, which Obsidian and the website follow.
 
 ---
 
 ## Pipeline stages
 
-### 1. Fetch
+### 1. Collect
 
-Parallel collection across 20 enabled fetcher families (`rss`/Atom, `arxiv`, `semantic_scholar`, `openalex`, `paperswithcode`, `conference_schedule`, `proceedings_page`, `hn`, `hn_search`, `hf_papers`, `hf_models` [trending/new mode], `github_trending`, `github_search`, `sitemap`, `hf_posts`, `bluesky_search`, `mastodon`, `reddit_rss`, `vercel_x`, `vercel_watch`). Per-source `RateLimiter` (arxiv: 3.0 s, GitHub API: 1.0 s, default: 0.2 s). `ThreadPoolExecutor(max_workers=5)`. Each fetcher returns `list[Item]` and may not raise — failures bubble into a `failures[]` array on the orchestrator.
+There are three kinds of input.
 
-URL canonicalization via `canonicalize_url` (strip UTM/tracking params, lowercase host, normalize trailing slash). Title normalization via NFKD + lowercase + whitespace collapse. Item ID = `sha1(canonical_url)[:40]`.
+- **The channel list** — a config file where one line is one channel. 1,488 channels across 807 hosts. Formats vary (RSS/Atom, JSON APIs, Markdown changelogs, dated HTML lists, sitemaps), so a single collector sniffs the response and decides the format. GitHub releases are read through release mirrors, PyPI, npm and raw-file paths because github.com is blocked in the execution environment.
+- **Dedicated collectors** — things that do not fit in one line of the list: Hugging Face papers, models and posts, Hacker News (top, breaking, AI search), the Anthropic sitemap, Bluesky and Mastodon search.
+- **The X following timeline** — see [X](#x--the-following-timeline) below.
 
-### 2. Deduplicate
+Collection runs in a `ThreadPoolExecutor` with per-host pacing. Collectors never raise — failures are gathered into `failures[]` and the per-channel health record. Each channel's outcome (`ok / empty / blocked / dead / error`) is appended to a health ledger every run, which is what [self-repair](#when-a-channel-dies--self-repair) acts on.
 
-Three deduplication layers:
+URLs are canonicalized (UTM/tracking parameters stripped, host lowercased, trailing slash normalized). Titles are normalized with NFKD + lowercase + whitespace collapse. Item ID = `sha1(canonical_url)[:40]`.
 
-1. **Persistent dedup** — `state/seen.json` holds every item ID + `title_norm` from the last 14 days. Match on either kills the new item.
-2. **Cross-source within-batch** — same `id` or `title_norm` across sources keeps only the highest-weighted one.
-3. **Brief-history dedup** — Step 1 overlays `origin/claude/brief-stream` plus recent stray legacy `claude/*` branches, then Codex scans the last 14 days of `briefs/*.md` for URL/title overlap and semantic content-entity matches. URL/title match or ≥ 0.6 Jaccard overlap drops the item; same-event entity overlap (company + product + version/event) also drops it even when the URL differs.
-4. **Cross-source entity confirmation** — DOI, arXiv ID, OpenReview ID, GitHub repo, Hugging Face model ID, model/release name, and normalized title fallback are collapsed into a `cross_confirm_key`. Items seen from two or more independent entities get `cross_confirm_count` / `cross_confirm_sources` metadata and a ranking boost, but never bypass freshness, source integrity, or hallucination gates.
+### 2. Interval gate
 
-### 3. Enrich
+Each item gets `surfaced_at` and a `time_basis` (`published` or `first_seen`), and only `start < surfaced_at ≤ now` survives. Rankings, aggregators and date-only lists are judged by "when we first saw it" via the first-seen ledger. On the run where a channel is newly attached or replaced, its list is only registered as a baseline.
 
-Pre-rank by `(effective source weight × normalized score) + 0.3 × normalized velocity`, take the top 45. Trending sources (`github_trending_*`, `hf_models_trending`) are multiplied by a **novelty factor** to penalize old repos riding short-term hype — `created_at`-based: ≤7d 1.3× / ≤30d 1.0× / ≤90d 0.7× / >90d 0.4×. For each item, fetch and extract body via `trafilatura.fetch_url + extract`, truncate to 1500 chars, store in `body_excerpt`. Fail-open: per-item try/except, failures leave `body_excerpt=""`.
+### 3. Topic filter
 
-`SKIP_TRAFILATURA_SOURCES = {arxiv_ai, youtube_ai, hf_papers, hf_models_trending, hf_models_new, github_trending_*}` — for these sources the upstream summary is more accurate than DOM extraction.
+Posts from broad channels such as general news and general tech outlets (115 `general` channels) pass only when they hit the AI/dev lexicon. `core` channels such as lab blogs and release feeds (1,373) are not filtered. For channels without a fixed section (`auto`), the same lexicon decides `[AI]` vs `[Dev]` per post.
 
-`ThreadPoolExecutor(max_workers=8)`. The 45-item cap exists because the later hallucination verification loop may drop a selected item and promote a replacement, so replacement candidates need body context too.
+### 4. Dedupe
 
-A **shortlist** stage then emits a 3x pool: morning AI 18 / general 12, other slots AI 12 / general 9. Deterministic rules force at least one Tier-S AI source when present, separately protect major repo releases, prefer General dev-primary sources over weak aggregators, and cap aggregators / Tier-D / trending feeds before the brief-writing step.
+1. **Persistent dedup** — `state/seen.json` holds item IDs + `title_norm` for everything published in the last 14 days. A match on either drops the item.
+2. **Within the run** — when the same `id` or `title_norm` appears in several channels, only the highest-weighted one is kept.
+3. **Brief history** — candidates are compared with the bodies of the last 14 days of briefs by URL/title overlap (Jaccard ≥ 0.6) and by a semantic content-entity match (company + product + version/event word). A different URL for the same event is still dropped. This comparison is done by the model, not by a regex.
 
-### 4. Score
+On X, a post reposted by several followed accounts collapses into the single original.
 
-Codex reads `profile.md` (curation profile) and computes a per-item composite. The current system is still a **6-axis score**, but the surrounding gates have become stricter since the 2026-05-11 loop update:
+### 5. Read sources
 
-```
-score = 0.25·signal + 0.25·affinity + 0.20·recency + 0.20·novelty + 0.05·velocity + 0.05·freshness
-```
+The source text of the top 60 by pre-rank is fetched with `trafilatura` and excerpted. Per-item try/except — on failure `body_excerpt=""` and scoring continues. Channels whose upstream summary is more accurate than DOM extraction (paper abstracts, model cards) are bypassed. Sixty leaves headroom so that replacement candidates still have body context when verification later knocks a topic out.
 
-Component definitions:
-- **signal** — `source_weight × normalized(source_score)`. Sources without numeric score use weight only (0.6 baseline).
-- **affinity** — semantic match between item title + body excerpt and `profile.md` Priorities / AI Keywords / Boost.
-- **recency** — hour-resolution decay: ≤3h → 100, ≤6h → 85, ≤12h → 65, ≤24h → 40, >24h → 15. For resurfacing feeds, recency uses `signal_at` for curated feeds and artifact age for trending feeds.
-- **novelty** — "is this a true first-broadcast signal, or trending piggyback?" Distinguishes primary publishers from re-discovery feeds.
-  - First-party broadcast (lab blog / release.atom / papers / firehose) → 100
-  - Curators / aggregators → 65
-  - Trending (existing artifacts re-surfacing) → `created_at`-graded (≤7d 80 / ≤30d 50 / ≤90d 25 / >90d 0)
-- **velocity** — normalized item velocity (HN/HF score gain over time); 0.5 baseline if absent.
-- **freshness** — default 100; any 14-day URL/title/entity overlap is intended to drop the item before final selection.
+### 6. Shortlist
 
-**Hard cutoffs** (drop regardless of score): `profile.md` `Mute` match · `published_at > 24h` (for resurfacing feeds, `signal_at > 24h`) · prior URL/title/entity match in the 14-day brief window · topic relevance gate for non-dev politics/lifestyle/non-IT industry drift. The old broad evergreen exception is gone; only Tier-S first-party items may relax to ≤72h when the slot would otherwise fall below the minimum topic floor.
+Deterministic rules build a pool of **3× the quota**: morning AI 18 / Dev 12, other slots AI 12 / Dev 9.
 
-### 5. Write
+- **Section** — the section set by the channel list; `auto` channels are judged per post by the lexicon.
+- **Primary-source protection** — one AI primary-source candidate, one Dev primary-source candidate, and one major/minor release are marked must-keep so that higher-scoring aggregators cannot push them out.
+- **X amplification** — one post reposted by three or more followed accounts is forced into the pool. A repost is evidence that something spread, not that it is true, so the post still has to pass the [author-grade rules](#x--the-following-timeline) to become a topic.
+- **Structural caps** — aggregator/radar channels, YouTube/Bluesky/podcasts, trending feeds, and repeats of one channel (≤ 6) are capped in code before any writing happens.
 
-Codex selects per slot from the 3x pool:
-- morning: up to 6 AI + 4 general
-- afternoon, evening, night: up to 4 AI + 3 general
-- all slots: minimum 3 topics if qualifying candidates exist; never pad with stale items just to fill quota
+### 7. Curate & write
 
-Before writing, Step 8.5 runs a **hallucination/source verification loop**. Load-bearing claims — affiliations, acronym expansions, numbers, model/repo identifiers, direct quotes — must be checked against the original URL when possible. If a claim fails, Codex strips/rephrases it or drops the item and promotes a replacement from the shortlist.
+The session reads `profile.md` (the curation profile), assigns each candidate a [six-axis score](#scoring-formula), and applies the semantic rules top-down to pick the final set within the quota.
 
-Each topic is composed as a Telegram card plus website detail: `## [AI]` / `## [General]` / optional `## [Watch]` heading, 3-4 `▸` bullets for the push message, `<!-- DETAIL -->` followed by 3-4 paragraphs of expanded context for the website, then `(출처: {source_id} — {bare_url} — {time})`. `<!-- TG-SPLIT -->` markers make each topic its own Telegram message. A footer records diagnostics plus `<!-- TC-SCORES {...} -->` for the website score meter.
+- Hard cutoffs: Mute, outside the interval, 14-day duplicates
+- A report (media) item yields to the primary source of the same event when that is in the pool ("context only")
+- `[Dev]` is for non-AI developer primary sources — language/runtime releases, devtools and frameworks, infra and backend, hardware, big-tech policy and security incidents that directly affect developers, semiconductors. AI model and research announcements belong to `[AI]`
+- Patch releases and pre-releases are not standalone topics unless they are security fixes or breaking changes
+- A trending item created more than 7 days ago cannot take a slot while a fresher primary source remains
+- For items that came from rankings or aggregators, the URL slug and opening paragraphs are re-checked for the original publication time. A gap of 30+ days is written as "resurfacing"; anything over a year old is dropped
 
-### 6. Deliver
+Topics are written as a Telegram card plus web detail: a `## [AI]` or `## [Dev]` heading, three or four `▸ label: one sentence` bullets, three or four paragraphs of web-only commentary below `<!-- DETAIL -->`, and a single source line.
 
-`md_to_telegram_html` via the placeholder→escape→restore pattern (allowed tags: `b`, `i`, `code`, `a`, `blockquote`). Markdown headings → bold lines, bullets → `• ` prefix. `split_brief_into_messages` first honors `<!-- TG-SPLIT -->`, then length-splits any oversized segment to ≤ 3800 chars.
+### 8–9. Verify · publish gate
 
-For topic segments, the Telegram card keeps the bullets and rewrites `(출처: ...)` into two links: `자세히` deep-linking to `taewoopark.com/trendchaser`, and `원문` pointing at the collected source URL. The `<!-- DETAIL -->` expanded context and footer are kept in the brief file / website archive but stripped from Telegram.
+Described separately in [What keeps it from being wrong](#what-keeps-it-from-being-wrong).
 
-Optional Notion archive: `notion_blocks.markdown_to_notion_blocks` converts to `heading_1..3`, `bulleted_list_item`, `numbered_list_item`, `quote`, `paragraph` (1900-char split), with inline `link/bold/italic/code` rich_text. Page properties: Title, Date, Slot, Sources (multi_select).
+### 10–13. Publish
 
-KakaoTalk relay is downstream of Telegram. The brief is also published to `claude/brief-stream` with Obsidian notes, graph clusters, typed relations, and `briefs.json`; `verify_main_brief.py` checks that both the canonical brief and its Obsidian export landed on the remote branch.
+1. **Web** — the brief, collection records, verification ledger and a rebuilt `briefs.json` are fast-forward pushed as one commit on top of the `claude/brief-stream` tip. The website reads that file, so this is the moment the brief appears on [taewoopark.com/trendchaser](https://taewoopark.com/trendchaser). If a concurrent push moves the tip: re-fetch and retry (up to 3 times).
+2. **State** — selected items go into `state/seen.json`, and this run's collection start time goes into `state/last_run.json`, both pushed to `main`. That time becomes the next brief's interval start. If the web publish failed, this step is skipped — an unpublished brief must not become the start of the next interval.
+3. **Telegram** — one message per `<!-- TG-SPLIT -->` marker. A topic card keeps only the bullets and replaces the source line with two links: `자세히` (web deep-link) and `원문` (the collected source URL). The `<!-- DETAIL -->` commentary and diagnostics footer stay on the web. The KakaoTalk open chat is downstream of Telegram.
+4. **Vault** — after Telegram is out, Obsidian notes, typed relations and graph clusters are rebuilt and pushed to `claude/brief-stream`. The vault work was moved to the back so it never delays delivery. A final check confirms that the brief and the Obsidian export actually landed on the remote branch, and alerts over Telegram if not.
+
+### 14. Channel check
+
+Runs after the brief is fully out. See [When a channel dies — self-repair](#when-a-channel-dies--self-repair).
+
+---
+
+## What keeps it from being wrong
+
+Sentences written by the model are not shipped as-is. A brief has to pass two gates.
+
+**Verification (`verify_brief`)** — every topic is actually checked, and the results are written to a per-run verification ledger.
+
+| Check | How |
+|---|---|
+| Source | Is the cited URL **an item collected in this run**? A URL that was not collected cannot be used |
+| Time | The time in the source line is **overwritten by the tool** with the surfaced time from the collection record. Is that time inside the interval? |
+| Link | The URL is actually opened and the response checked (dead links are out) |
+| Evidence | Was the source text, or the collected excerpt, actually read? |
+| Numbers | Does every number in the bullets and commentary appear in the source? Notation differences such as `15억` ↔ `1.5 billion` are compared by value |
+
+Before the code comparison, the model reads the source first. Load-bearing claims — affiliations and authors, acronym expansions, numbers, model/repo identifiers, direct quotes — are compared with the source URL; a claim that fails is removed or softened. If a core fact falls apart, the topic is dropped and a replacement is promoted from the candidate pool.
+
+**Publish gate (`postcheck`)** — compares the ledger and the brief with no network. It does not infer age from prose. A single failure means nothing is published.
+
+| Exit code | Meaning |
+|---:|---|
+| 0 | pass |
+| 2 | item outside the interval |
+| 3 | format violation (source line, bullets) |
+| 4 | no verification ledger, or the brief changed after verification |
+| 5 | fewer than 3 topics |
+| 6 | cites a URL that was not collected |
+| 7 | source-line time differs from the collection record |
+| 8 | dead link, or no evidence was read |
+| 9 | a number that is not in the source |
+| 10 | a section other than `[AI]` / `[Dev]` |
+
+The session fixes or drops the failing topic and verifies again (up to 3 rounds). If something still fails after that, only that topic is excluded and the reason is recorded in the footer.
 
 ---
 
 ## Source catalog
 
-As of the PRISMA-Codex expansion (2026-07-07), `sources.yaml` has **116 configured sources**, **101 enabled config entries**, and **184 effective enabled channels** when the private X follow-list is counted per account. The old Claude Routine surface has moved to GitHub Actions + Codex auth; the X/watch proxy remains separate so tokens, account names, and follow-list contents stay out of this public report. Disabled paths remain documented in config but are not counted here: retired feeds, Gmail newsletters, unstable YouTube RSS, low-signal X search, and experimental handles that are not part of the live loop.
+The 2026-12 revision changed what a "source" is. Each source used to have its own collection code and config entry (184 effective channels as of 2026-07); now **one line in the channel list is the config**. The collection surface is 1,488 channels + dedicated collectors + the X following timeline of 164 accounts.
 
-| Category | Count | Role |
+### Channel list
+
+**1,488 channels** (1,489 registered · 1 off) · 807 hosts.
+
+| Group | Channels | Role | Default section | Weight | Examples |
+|---|---:|---|---|---:|---|
+| AI labs & models | 241 | origin | ai | 1.5 | lab newsrooms and engineering blogs, model changelogs and release notes, status pages |
+| Developer tools, agents, releases | 454 | origin | dev | 1.2 | editor and coding-agent changelogs, SDK and framework releases, platform blogs |
+| Dev core (languages, runtimes, cloud, DBs) | 138 | origin | dev | 1.1 | Rust, Go, TypeScript, Python, Node, React, Next.js, cloud and databases |
+| Security | 40 | report | dev | 1.0 | security press, CISA KEV, vendor security blogs |
+| Media | 79 | report | auto | 1.0 | AI and developer sections of tech outlets |
+| Chinese media | 19 | report | ai | 1.0 | Chinese tech outlets and China-AI newsletters |
+| Newsletters & curators | 79 | report | auto | 1.1 | language- and field-specific weeklies, AI newsletters |
+| Expert blogs | 66 | report | auto | 1.2 | personal blogs of researchers and engineers |
+| Evals, policy, safety | 45 | report | ai | 1.2 | evaluation orgs, benchmark changelogs, policy institutes, alignment forums |
+| Research | 22 | radar | ai | 1.0 | arXiv category feeds, paper curation, lab blogs |
+| Radar (community, trending, catalogs) | 34 | radar | auto | 1.0 | GitHub trending, HN front page, Lobsters, HF trending |
+| Korea | 120 | report | auto | 1.0 | Korean tech outlets, company engineering blogs, communities |
+| Robotics | 10 | origin | ai | 1.1 | robotics company newsrooms, robotics press |
+| YouTube | 83 | report | auto | 0.9 | lab, platform and conference channels |
+| Bluesky | 46 | report | auto | 0.8 | researcher, reporter and outlet accounts |
+| Podcasts | 12 | report | auto | 0.7 | AI and developer podcasts |
+
+| Path kind | Channels |
+|---|---:|
+| Web feeds & pages | 932 |
+| PyPI release feeds | 131 |
+| GitHub releases | 109 |
+| Hugging Face API | 100 |
+| YouTube channels | 83 |
+| npm registry | 63 |
+| Bluesky accounts | 46 |
+| Status pages | 15 |
+| Open VSX | 8 |
+| Go module proxy | 1 |
+
+Sections: AI 337 · Dev 648 · decided per post (auto) 503 — scope: core 1,373 · general 115 — 40 channels that publish rarely.
+
+How to read the tables:
+
+- **Role** — *origin*: news issued by the party itself (lab blogs, release notes). *report*: media, newsletters, experts. *radar*: rankings, aggregators, catalogs — judged by first-collected time and never used as sole evidence.
+- **Default section** — `auto` decides AI/Dev per post.
+- **Weight** — set by the group. YouTube, Bluesky and podcasts together get at most one topic per slot.
+- **Scope** — `general` channels (general news, etc.) only pass posts with AI/dev vocabulary.
+
+The per-channel URL list lives in the private implementation repo. This report publishes groups and counts only.
+
+### Dedicated collectors
+
+| ID | Weight | Role |
 |---|---:|---|
-| RSS / Atom firehose | **43** | first-party blogs, release atoms, curators, Korean dev blogs, longform, aggregators |
-| X via Vercel proxy | **95 effective** | 84 private follow-list accounts plus 11 direct official / high-signal handles; account inventory is not public |
-| Vercel watch | **17** | docs, leaderboards, conference pages, OpenReview venue pages without stable RSS |
-| Scholarly APIs + conference/proceedings | **13** | arXiv, Semantic Scholar, OpenAlex, Papers With Code, ICML/NeurIPS/ICLR/MLSys schedules, ACL/CVPR proceedings |
-| Hugging Face native surfaces | **4** | HF Papers, HF Models new/trending, HF community posts |
-| GitHub discovery | **3** | GitHub Trending plus recent-push search for AI repos |
-| Hacker News | **3** | top, breaking, and AI keyword search |
-| Social/community smoke | **5** | Bluesky, Mastodon, Reddit MachineLearning, Reddit LocalLLaMA |
-| Sitemap | **1** | Anthropic news sitemap |
-| **Total effective enabled** | **184** | counts private X follow-list accounts individually while excluding their identities from the public report |
+| `hf_papers` | 1.7 | Hugging Face Daily Papers — paper curation; judged by first-collected time |
+| `anthropic_news` | 1.6 | the anthropic.com/news sitemap |
+| `hf_models_new` | 1.5 | new models from major lab orgs (foundation-lab whitelist) |
+| `hn_breaking` | 1.4 | Hacker News by-date firehose — early momentum |
+| `hn_ai_filter` | 1.3 | Hacker News AI/dev keyword search |
+| `hn_top` | 1.2 | Hacker News by cumulative points |
+| `hf_posts` | 1.2 | Hugging Face community posts |
+| `bluesky_keyword_ai` | 1.1 | Bluesky AI keyword search |
+| `hf_models_trending` | 0.9 | Hugging Face trending models — freshness controlled by model creation date |
+| `mastodon_hashtag_*` | 0.7–0.9 | Mastodon hashtags (two instances) |
+| `x_my_following` | 1.5 | the X following timeline — below |
 
-### PRISMA-Codex Expansion
+`hn_top` reads cumulative points (already hot); `hn_breaking` reads early momentum (about to be hot). The two are orthogonal on the time axis. With five per-account X fallback paths, that makes 17 dedicated collectors.
 
-The 2026-07-07 patch changed the collector from a handful of high-confidence feeds into a broader AI trend radar. The selection gate stayed conservative: weak sources are allowed to discover candidates, but promotion requires recency, source integrity, and either direct authority or cross-source confirmation.
+### X — the following timeline
 
-| Layer | Newly emphasized sources | Weight range | Why it exists |
-|---|---|---:|---|
-| Tier S official / conference | `icml_2026_schedule`, `neurips_2026_schedule`, `iclr_2026_schedule`, `mlsys_2026_schedule`, official model docs watch | 1.35-1.75 | catches schedule, keynote, paper-list, and model-doc changes before they become summaries elsewhere |
-| Scholarly indices | `semantic_scholar_latest_ai`, `openalex_latest_ai`, `paperswithcode_ai`, focused arXiv queries | 1.05-1.15 | broad paper coverage without trusting any one database as the final source of truth |
-| Implementation/adoption smoke | `github_search_ai_repos`, GitHub Trending, HF Models/Posts | 0.9-1.4 | catches repos, weights, eval harnesses, and demos as soon as they start moving |
-| Community early smoke | `reddit_machinelearning_new`, `reddit_localllama_new`, Bluesky, Mastodon, HN search | 0.6-1.3 | useful for discovery, intentionally low-authority unless confirmed elsewhere |
-| Opaque-page watch | LMArena, Artificial Analysis, OpenRouter, COLM/CoRL/RSS/UAI/OpenReview pages | 1.0-1.35 | covers high-value pages that have no reliable RSS/API surface |
+X is separate from the channel list. A dedicated X account's **following timeline** (currently 164 accounts) is read back to the previous brief's time by a separate self-hosted relay. Before, the follow list was fanned out and queried account by account, with a warmer keeping that cache hot. Now a single timeline stream is read.
 
-### Academic / Research Expansion
+- **The follow list is the collection target.** Rotating channels means changing who is followed — no code change.
+- **Reposts are attributed to the original.** A post reposted by several followed accounts collapses into the one original, and who spread it is kept as an amplification signal. Threads are merged into one item.
+- **Author grade decides whether a post can be a source.** Every account has a grade — official accounts 76 · principals 15 · reporters 13 · other voices (researchers, commentators) 60.
+  - A post by an official account or a principal about **their own organization or product** is a primary source. An announcement made only on X is a legitimate topic. Bullets contain only facts stated in the post.
+  - Claims, hearsay and rumors from reporters and commentators become a topic only when the same run's pool has cross evidence (a primary source, or two independent sources), and then the cited source is the primary one.
+  - When a post points to a blog, paper or repo, that is the source. The X post is only mentioned in the body as "@handle announced on X".
+- **Coverage is recorded as a number.** `x_coverage=61/164 · newest=… · path=timeline` in the brief footer is the number of accounts with a new post in this run, the newest post time, and which path the relay answered with.
+- **Failures are not hidden.** If the timeline read fails, a partial result comes through the per-account fallback paths, and the brief carries a line — `⚠ 이번 회차에 받지 못한 경로: X 팔로잉 (일부만 — 타임라인 실패)` ("paths not received this run: X following, partial — timeline failed") — which also goes out over Telegram.
 
-| ID | Type | Weight | Role |
-|---|---|---:|---|
-| `arxiv_llm_agents` | arXiv API | 1.15 | focused LLM/agent submissions, higher than raw all-AI arXiv because the query is narrower |
-| `arxiv_multimodal_video` | arXiv API | 1.10 | multimodal/video generation and vision-language work |
-| `arxiv_robotics_embodied` | arXiv API | 1.10 | robotics, embodied agents, and action-model papers |
-| `semantic_scholar_latest_ai` | Semantic Scholar | 1.05 | cross-checks arXiv and catches indexed papers with metadata enrichment |
-| `openalex_latest_ai` | OpenAlex | 1.05 | independent scholarly index; same layer as Semantic Scholar |
-| `paperswithcode_ai` | Papers With Code | 1.15 | paper + implementation/adoption signal, above generic scholarly indices but below official/conference sources |
-| `icml_2026_schedule` | Conference schedule | 1.75 | highest-weight academic event stream for the current ICML window |
-| `neurips_2026_schedule` | Conference schedule | 1.70 | top ML conference schedule / program changes |
-| `iclr_2026_schedule` | Conference schedule | 1.65 | top representation-learning conference surface |
-| `mlsys_2026_schedule` | Conference schedule | 1.55 | systems-for-ML schedule surface |
-| `acl_2026_proceedings` | Proceedings page | 1.20 | NLP proceedings discovery |
-| `cvpr_2026_proceedings` | Proceedings page | 1.10 | vision proceedings discovery |
+The official X API is not used. The relay returns raw text only, and tokens, the account inventory and the follow-list contents are not published.
 
-### Watch / Opaque Pages
+---
 
-| ID | Weight | Watches |
-|---|---:|---|
-| `watch_openai_models_docs` | 1.35 | OpenAI model docs diff |
-| `watch_anthropic_models_docs` | 1.35 | Anthropic model docs diff |
-| `watch_gemini_release_notes` | 1.25 | Gemini release notes |
-| `watch_lmarena_leaderboard` | 1.25 | LMArena leaderboard movement |
-| `watch_artificial_analysis_models` | 1.15 | Artificial Analysis model page |
-| `watch_openrouter_models` | 1.00 | OpenRouter model catalog |
-| `watch_colm_schedule` | 1.35 | COLM schedule |
-| `watch_corl_home` | 1.20 | CoRL home / program surface |
-| `watch_rss_accepted_papers` | 1.25 | RSS accepted papers page |
-| `watch_uai_important_dates` | 1.10 | UAI important dates |
-| `watch_openreview_colm_2026` / `watch_openreview_corl_2026` / `watch_openreview_rss_2026` / `watch_openreview_uai_2026` | 1.05 | OpenReview venue pages used as HTML-watch fallbacks when API access is unstable |
+## When a channel dies — self-repair
 
+Channels die. URLs move, feeds disappear, login walls go up. Nobody can watch 1,488 of them, so the scheduled session checks channels **after the brief has gone out to the web and Telegram** — whatever happens during the check cannot affect a brief that has already shipped.
 
-### AI Trend Primary
+1. **Triage.** Every run appends each channel's outcome to the health ledger. Only channels past a consecutive-failure threshold are touched: `dead` ×3 · `error` ×4 · `empty` ×6 · `blocked` ×6. One or two failures are ignored.
+2. **Repair within the same site** (code). URL variants → the feed the page advertises → list paths in the sitemap or page (`/news`, `/blog`, `/changelog` …) → registry alternatives. Only unambiguous results are applied automatically.
+3. **Replace with an equivalent channel** (session). Find another official path from the same publisher, confirm it is actually readable from the execution environment, then switch. Third-party summaries and mirrors are not used.
+4. **Disable** (last resort). Only when it has been dead for more than 7 days and no alternative exists.
 
-| ID | Type | Weight | Parameters |
-|---|---|---|---|
-| `hf_papers` | HuggingFace Daily Papers | **1.7** | 2-day lookback, min_upvotes=15 |
-| `hf_models_new` | HuggingFace Models (firehose) | **1.5** | Foundation-lab author filter, `createdAt desc`, 5 per author, 7-day window. min_likes/downloads=0. |
-| `github_trending_python` | GitHub Trending | 1.4 | language=python, since=daily, top 25, min_stars_today=30; evening/night 1.3x slot multiplier |
-| `github_trending_overall` | GitHub Trending | 1.3 | all languages, since=daily, top 15, min_stars_today=100; evening/night 1.3x slot multiplier |
-| `github_search_ai_repos` | GitHub Search | 1.1 | recent-push AI repository query; lower than Trending, higher than low-authority social smoke |
-| `hf_models_trending` | HuggingFace Models | 0.9 | Cumulative-popularity signal; old-model freshness handled by detail fetch + novelty caps |
+Every change is logged with its reason, committed to `main`, and takes effect from the next run. At most three channels are changed per session. A replaced channel is re-baselined, so old posts do not surface as news.
 
-**Foundation lab whitelist**: Western, Chinese, and Korean lab orgs are hard-filtered for `hf_models_new`; authority-listed labs get lower thresholds in `hf_models_trending`.
-
-### AI Lab Direct
-
-| ID | Type | Weight | Feed |
-|---|---|---|---|
-| `anthropic_news` | Sitemap | **1.6** | anthropic.com/news via sitemap; morning 1.3x slot multiplier |
-| `openai_blog` | RSS | 1.5 | openai.com/blog/rss.xml |
-| `googleai_blog` | RSS | 1.3 | blog.google/technology/ai/rss/ |
-| `deepmind_blog` | RSS | 1.3 | deepmind.google/blog/rss.xml |
-| `huggingface_blog` | RSS | 1.3 | huggingface.co/blog/feed.xml |
-| `watch_qwen_blog` | Vercel watch | 1.0 | qwen-blog changedetection alternative; afternoon 1.3x slot multiplier |
-| `watch_upstage_blog` | Vercel watch | 1.0 | Upstage blog change probe |
-| `watch_lg_research` | Vercel watch | 1.0 | LG AI Research change probe |
-| ~~`meta_ai`~~ | RSS | — | **Disabled 2026-05-11.** `ai.meta.com/blog/rss/` returned 404 across all probed paths — Meta retired the feed. Replaced by `meta_llama_stack_releases` (see below). |
-| ~~`mistral`~~ | RSS | — | **Disabled 2026-05-11.** `mistral.ai/news/feed.xml` returned 404 — Mistral retired the feed. Replaced by `mistral_client_python_releases` and `mistral_common_releases` (see below). |
-
-### Curators & AI Newsletters
-
-| ID | Type | Weight | Feed |
-|---|---|---|---|
-| `simonwillison` | RSS | 1.4 | simonwillison.net/atom/everything/ |
-| `import_ai` | RSS | 1.4 | importai.substack.com/feed — Jack Clark weekly digest |
-| `latent_space` | RSS | 1.3 | latent.space/feed |
-| `interconnects` | RSS | 1.3 | interconnects.ai/feed |
-| `smol_ai` | RSS | 1.2 | buttondown.email/ainews/rss |
-
-### Open Source Releases (Atom firehose)
-
-GitHub `releases.atom` updates within seconds of a tag push — effectively real-time and the earliest first-party broadcast surface for software releases. Major AI dev-tool releases get a second forced slot in the shortlist so they are not crowded out by a high-scoring lab blog.
-
-| ID | Type | Weight | Feed |
-|---|---|---|---|
-| `claude_code_releases` | Atom | **1.7** | anthropics/claude-code |
-| `openai_codex_releases` | Atom | **1.7** | openai/codex |
-| `aider_releases` | Atom | 1.6 | Aider-AI/aider |
-| `continue_releases` | Atom | 1.5 | continuedev/continue |
-| `anthropic_sdk_releases` | Atom | 1.5 | anthropics/anthropic-sdk-python |
-| `mcp_releases` | Atom | 1.5 | modelcontextprotocol/specification |
-| `mcp_python_sdk_releases` | Atom | 1.6 | modelcontextprotocol/python-sdk |
-| `mcp_typescript_sdk_releases` | Atom | 1.6 | modelcontextprotocol/typescript-sdk |
-| `openai_python_releases` | Atom | 1.6 | openai/openai-python |
-| `openai_agents_releases` | Atom | 1.6 | openai/openai-agents-python |
-| `openai_swarm_releases` | Atom | 1.5 | openai/swarm |
-| `transformers_releases` | Atom | 1.6 | huggingface/transformers |
-| `accelerate_releases` | Atom | 1.5 | huggingface/accelerate |
-| `diffusers_releases` | Atom | 1.5 | huggingface/diffusers |
-| `peft_releases` | Atom | 1.5 | huggingface/peft |
-| `vllm_releases` | Atom | 1.6 | vllm-project/vllm |
-| `ollama_releases` | Atom | 1.6 | ollama/ollama |
-| `llamacpp_releases` | Atom | 1.6 | ggml-org/llama.cpp |
-| `langchain_releases` | Atom | 1.5 | langchain-ai/langchain |
-| `autogen_releases` | Atom | 1.5 | microsoft/autogen |
-| `meta_llama_stack_releases` | Atom | **1.5** | meta-llama/llama-stack — added 2026-05-11 to replace `meta_ai` RSS |
-| `mistral_client_python_releases` | Atom | **1.5** | mistralai/client-python — added 2026-05-11 to replace `mistral` RSS |
-| `mistral_common_releases` | Atom | **1.4** | mistralai/mistral-common — added 2026-05-11 to replace `mistral` RSS |
-
-### Korean AI Ecosystem
-
-| ID | Type | Weight | Feed |
-|---|---|---|---|
-| ~~`upstage_blog`~~ | RSS | — | Disabled after RSS probes 404; `watch_upstage_blog` and HF org signals cover it |
-| ~~`lg_ai_research`~~ | RSS | — | Disabled after RSS probes 404; `watch_lg_research` and HF org signals cover it |
-| `naver_d2` | Atom | 1.0 | d2.naver.com/d2.atom — CLOVA / HyperCLOVA; afternoon 1.3x |
-| `kakao_tech` | RSS | 1.0 | tech.kakao.com/feed/ — Kakao Brain |
-
-### Raw Scholarly Databases
-
-| ID | Type | Weight | Parameters |
-|---|---|---|---|
-| `arxiv_ai` | arXiv API | 0.8 | categories=cs.AI/cs.LG/cs.CL/stat.ML, max_results=20, sort=submittedDate desc, rate_limit=3.0s |
-| `arxiv_llm_agents` | arXiv API | 1.15 | focused LLM / agent query, 48h lookback |
-| `arxiv_multimodal_video` | arXiv API | 1.1 | multimodal, VLM, video, generation query |
-| `arxiv_robotics_embodied` | arXiv API | 1.1 | robotics / embodied agent query |
-| `semantic_scholar_latest_ai` | Semantic Scholar | 1.05 | latest AI paper index, optional API key |
-| `openalex_latest_ai` | OpenAlex | 1.05 | independent scholarly index; optional email/API key |
-| `paperswithcode_ai` | Papers With Code | 1.15 | implementation-linked paper discovery |
-
-### Aggregators
-
-| ID | Type | Weight | Parameters |
-|---|---|---|---|
-| `hn_top` | Hacker News (Algolia, popularity) | 1.2 | tags=story, ai_min_points=120 / general_min_points=150, min_num_comments=20, lookback=30h |
-| `hn_breaking` | Hacker News (Algolia, by date) | **1.4** | `/api/v1/search_by_date` firehose, 6h lookback, 75-point threshold for AI-keyword matches — catches early momentum before stories trend. |
-| `techmeme` | RSS | 0.7 | techmeme.com/feed.xml (1.0 → 0.7, rumor + politics noise discount). 2026-05-11: aggregator carve-out — feed pubDate no longer presented as `published_at`, so 2-week-old essays re-surfaced by Techmeme stop being mis-tagged as "just published." |
-| ~~`producthunt`~~ | RSS | — | **Disabled 2026-05-11.** Aggregator pubDate ≠ original publish time + low-signal launches. |
-
-`hn_top` captures cumulative-popularity stories (already trending); `hn_breaking` captures early-momentum stories (becoming a story right now). The two channels are orthogonal on the time axis.
-
-### Immediate Integration + Social
-
-| ID | Type | Weight | Parameters |
-|---|---|---|---|
-| `hn_ai_filter` | HN Search | 1.3 | AI/dev keyword search, 12h lookback, min_points=30 |
-| `lobsters_ai` | RSS | 1.2 | lobste.rs `ai,vibecoding`, 24h lookback |
-| `hf_posts` | HF posts | 1.2 | 24h lookback, min_comments=5 |
-| `devto_ai` / `devto_llm` / `devto_ml` | RSS | 0.5 | low-weight keyword feeds, max 8 items each |
-| `bluesky_keyword_ai` | Bluesky Search | 1.1 | AI keyword discovery, 12h lookback |
-| `reddit_machinelearning_new` | Reddit RSS | 0.6 | r/MachineLearning/new early smoke; keyword-filtered, low-authority unless confirmed |
-| `reddit_localllama_new` | Reddit RSS | 0.6 | r/LocalLLaMA/new model/weights/quant smoke; capped and cross-confirm dependent |
-| `mastodon_hashtag_aiml` / `mastodon_hashtag_fosstodon` | Mastodon | 0.9 / 0.7 | hashtag mode; favorite/reblog thresholds |
-
-### X curation (limited)
-
-The X surface has **95 effective channels**: 84 private `x_my_following` accounts plus 11 direct official lab / high-signal researcher handles. In `sources.yaml`, that appears as 12 enabled `vercel_x` config entries because `x_my_following` fans out privately. The official X API is **not** used — instead, a small self-hosted Vercel relay returns raw text only. Public logs keep success/failure status but never expose tokens, account inventory, or follow-list contents. `x_my_following` is the main surface, with a 24h lookback so the cron warmer's lag does not drop fresh posts. Channel rotation needs no code change.
-
-### Longform & Essays
-
-| ID | Type | Weight | Feed |
-|---|---|---|---|
-| `oneusefulthing` | RSS | 1.3 | oneusefulthing.org/feed — Ethan Mollick, applied AI essays |
-| `pragmaticengineer` | RSS | 1.4 | newsletter.pragmaticengineer.com/feed — Gergely Orosz, software engineering longform |
-| ~~`thebrowser`~~ | Gmail Newsletter | — | Disabled until Gmail connector auth is configured |
-| ~~`notboring`~~ | Gmail Newsletter | — | Disabled until Gmail connector auth is configured |
-
-### Meta-Source
-
-| ID | Type | Weight | Feed |
-|---|---|---|---|
-| `lesswrong` | RSS | 1.1 | lesswrong.com/feed.xml?karmaThreshold=60, max=15 |
-| `alignment_forum` | RSS | 1.0 | alignmentforum.org/feed.xml?karmaThreshold=20, max=10 |
-
-### YouTube
-
-| ID | Type | Weight | Channels |
-|---|---|---|---|
-| ~~`youtube_ai`~~ | YouTube RSS | — | Disabled after 2026-07-07 health probes found unstable 404/500 RSS endpoints. Channel pages can still be monitored manually or through future stable feeds. |
-
-**AI classification rule** — source IDs in `AI_SOURCES` are AI by definition: HF papers/models/posts, arXiv focused queries, Semantic Scholar, OpenAlex, Papers With Code, lab blogs/watch paths, major release atoms, AI curators, alignment sources, GitHub Trending/Search, HN AI search, Reddit AI communities, conference/proceedings surfaces, and selected Korean AI signals. Other sources become AI only if title + body excerpt strongly match `profile.md` AI Keywords; otherwise they go through the General dev-domain gate.
+**Dedicated collectors are reported, not repaired.** X, Hacker News, Hugging Face, Bluesky search and Mastodon are code, not a line in the list, and X is tied to an account session the scheduled session cannot change. When such a path fails it is recorded in the health ledger in that same run, and a `⚠ 이번 회차에 받지 못한 경로: …` line is attached under the brief's collection line.
 
 ---
 
 ## Scoring formula
 
-Per-item composite score, computed by Codex at the scoring stage. The core score is a **6-axis composite**:
+Computed by the session per item during curation. The core score is a **six-axis composite**:
 
 ```
-total = 0.25·signal       (source_weight × normalized source score)
-      + 0.25·affinity     (semantic match against profile.md)
-      + 0.20·recency      (hour-resolution decay step function)
-      + 0.20·novelty      (first-broadcast vs trending piggyback)
+total = 0.25·signal       (channel weight × normalized source score)
+      + 0.25·affinity     (semantic match to profile.md)
+      + 0.20·recency      (step function on surfaced time)
+      + 0.20·novelty      (primary emission vs trending piggyback)
       + 0.05·velocity     (normalized HN/HF velocity)
-      + 0.05·freshness    (penalty for 14-day brief overlap)
+      + 0.05·freshness    (14-day brief-overlap penalty)
 ```
 
-Recency step function:
-
-For resurfacing feeds, `published_at` is not always the true story time. Curated/index feeds (`hf_papers`, `hn_top`, `techmeme`, `lobsters_ai`, `semantic_scholar_latest_ai`, `openalex_latest_ai`, `paperswithcode_ai`) use `signal_at` for the 24h cutoff when available; trending/search feeds (`github_trending_*`, `github_search_ai_repos`, `hf_models_trending`) use artifact age or push time for recency scoring so an old repo that trends today does not read like a new launch.
+**Recency** — based on `surfaced_at`, not `published_at`. For rankings and aggregators, `published_at` is the site's resubmission time or the original publication date, neither of which is evidence of freshness.
 
 ```
-hours since publish    score
-        ≤ 3              100
-        ≤ 6               85
-        ≤ 12              65
-        ≤ 24              40
-        > 24              15
+hours since surfaced   score
+        ≤ 1              100
+        ≤ 3               90
+        ≤ 6               75
+        ≤ 12              60
+        longer intervals  45
 ```
 
-Novelty mapping:
+Trending artifacts (trending models and repos) are measured by **artifact creation date**, not by when we saw them: ≤24h 100 / ≤3d 75 / ≤7d 55 / ≤14d 35 / ≤30d 20 / >30d 10. An old repo does not look new just because it trended today.
+
+**Novelty** — "is this really the first emission of the signal?"
 
 ```
-source class                          score
-First-party broadcast                  100
-  (lab blog · release.atom ·
-   hf_papers · conference schedule ·
-   proceedings · hn_breaking · x_lab)
-Official docs / leaderboard watch       85
-Papers With Code / implementation index  65
-Curator / aggregator                    65
-Trending (artifact re-surfacing)     age-graded
-  ≤7d                                   80
-  ≤30d                                  50
-  ≤90d                                  25
-  >90d                                   0
-Focused arXiv / scholarly index          60
-Reddit / low-authority social smoke      35
+source class                              score
+primary emission (role = origin; lab,      100
+  tool, runtime and robotics channels,
+  sitemap, new lab models, X official /
+  principal posts about their own work)
+curators and experts, top of aggregators    65
+trending (an artifact resurfacing)          by creation date
+  ≤7 days                                   80
+  ≤30 days                                  50
+  ≤90 days                                  25
+  >90 days                                   0
+everything else                             60
 ```
 
-This axis quantitatively separates "GitHub trending #1, but actually a 2-year-old repo riding a one-day hype" from "nvidia just pushed a release" — roughly trending 1.0× / first-broadcast 1.6×.
+**Source tiers** — derived from a channel's role and group.
 
-**Cross-source promotion**: DOI/arXiv/OpenReview/GitHub/HF/model identifiers and normalized-title fallback generate `cross_confirm_key`. If two or more independent entities report the same item, the candidate receives `cross_confirm_count` and `cross_confirm_sources` metadata plus a ranking boost. This is a promotion signal, not a bypass: freshness, original URL integrity, and hallucination verification still apply.
+| Tier | Members | Treatment |
+|---|---|---|
+| S | origin channels (AI labs & models, developer tools, dev core, robotics), X official/principal posts about their own work | primary source; stands on its own |
+| S+ | expert blogs, newsletters, X reporters and commentators | synthesized curator signal |
+| A | paper curation, trending models, HN top, research, evals & policy | adoption signal |
+| B | media, Chinese media | context only — the primary source is used when there is one |
+| C | Korea | domain match required |
+| D | YouTube, Bluesky, podcasts | at most one per slot |
+| radar | community, trending, catalogs | never sole evidence |
 
-**Structural caps** (shortlist stage): the 3x pool caps aggregators, Tier-D sources, source repetition, and trending/search feeds. Trending/search sources (`github_trending_*`, `github_search_ai_repos`, `hf_models_trending`, Reddit, weak social search) are capped before final writing; final editorial review then prevents >7d stale-trending items from taking primary slots while fresher candidates remain.
+**Cross-source boost** — all items of the run are clustered by entity (company × product/model × version or event word). If the same entity appears independently in Tier S/S+/A channels twice, +25; three times or more, +50. It is a promotion signal, not a bypass: the interval, original-URL integrity and the verification gates still apply.
 
-Selection thresholds: AI items below 60 and General items below 50 are normally dropped. If the whole slot would fall below 3 topics, the loop relaxes in order: AI 55→50→45, Tier-S first-party items up to 72h, Watch promotion, then General down to 40 if it passes the dev-domain gate. If that still cannot reach 3 topics, the brief ships short and records the reason in diagnostics.
+**Rumor penalty** — a title starting with `Sources:`, `Reportedly` and the like multiplies the total by 0.7.
+
+**Hard cutoffs** (excluded regardless of score): `profile.md` `Mute` match · outside the interval · same URL/title/entity in the last 14 days of briefs · release noise (standalone patch or pre-release) · resolved one-off outages · the topic-relevance gate (general politics, non-IT industries on their own, lifestyle; events with direct impact on the developer ecosystem such as big-tech regulation, AI policy or chip export controls pass).
+
+**Selection thresholds** — AI below 60 and Dev below 50 are dropped by default. Only when the whole slot would have fewer than 3 topics are they relaxed, in order: AI 55 → 50 → 45, Dev 40 → external search for primary sources inside the interval → primary sources from the 24 hours just before the interval, only as many as are missing (count and age are enforced by the publish gate). If 3 still cannot be reached, a shorter brief ships and the reason is recorded in diagnostics.
 
 ---
 
@@ -482,22 +464,23 @@ Selection thresholds: AI items below 60 and General items below 50 are normally 
 
 | Layer | Choice | Why |
 |---|---|---|
-| Runtime | **Python 3.11+** with `from __future__ import annotations` everywhere | Type-hinted, dataclass-based items, available in GitHub Actions runners |
-| Orchestrator | **GitHub Actions + Codex auth** | Cron-driven, fresh repo clone per run, native `git push` access, guarded KST slot execution |
-| Parallelism | **`concurrent.futures.ThreadPoolExecutor`** (5 fetchers, 8 enrich workers) | I/O-bound — threads are sufficient, no asyncio complexity |
-| RSS / Atom | **`feedparser` ≥ 6.0.10** | Tolerant of malformed feeds, normalizes Atom/RSS variants |
-| HTML extraction | **`trafilatura` ≥ 1.12** + `BeautifulSoup4` + `lxml` | Highest-precision article body extraction in the open-source category |
-| HTTP | **`requests` ≥ 2.31** with 20s timeout default | Per-call timeout, structured error handling |
-| Time | **`python-dateutil` ≥ 2.8** | Robust ISO-8601 + RFC-822 parsing across feeds |
-| Config | **`pyyaml` ≥ 6.0** for `sources.yaml` and `profile.md` | Human-editable, push-to-deploy |
-| Scholarly APIs | arXiv, Semantic Scholar, OpenAlex, Papers With Code | Broad academic coverage; optional keys improve quotas but are not required for the baseline path |
-| Delivery | **Telegram Bot API** (HTML mode, sendMessage) + **Notion API** (`notion-client` ≥ 2.2) | Telegram for push, Notion for optional archive — both free |
-| Brief authoring | **Codex** — affinity scoring + prose composition | LLM does the curation judgement; deterministic Python wraps it |
-| Storage | Two-branch git: `main` for `state/seen.json`, `claude/brief-stream` for `briefs/*.md`, `state/raw/*.json`, Obsidian notes, graph clusters, `briefs.json` | Race-safe dedup state + website/Obsidian-followable archive |
-| Graph layer | deterministic Obsidian export + relation/cluster builders | No embeddings or paid vector DB; graph notes are regenerated from brief artifacts |
-| KakaoTalk relay | Android-side relay forwarding Telegram messages | No official Kakao open-chat push API exists |
+| Runtime | **Python 3.11+**, `from __future__ import annotations` atop every module | type hints + dataclasses |
+| Orchestrator | **Cloud scheduled sessions (Claude Code)** | four times a day, runs the routine prompt end to end on a fresh repo clone. Execution moved to GitHub Actions + Codex auth in 2026-07 and has since moved back to scheduled sessions |
+| Concurrency | **`concurrent.futures.ThreadPoolExecutor`** (collect 24, enrich 8) + per-host pacing | I/O-bound — threads are enough; avoids asyncio overhead |
+| Channel collection | one format-sniffing collector + **`feedparser` ≥ 6.0.10** | RSS/Atom, JSON, Markdown changelogs, HTML lists and sitemaps through one path |
+| HTML extraction | **`trafilatura` ≥ 1.12** + `BeautifulSoup4` + `lxml` | best-in-class article body extraction in OSS |
+| HTTP | **`requests` ≥ 2.31** + 20s default timeout | per-call timeouts, structured error handling |
+| Time | **`python-dateutil` ≥ 2.8** | robust ISO-8601 + RFC-822 parsing |
+| Config | **`pyyaml` ≥ 6.0** — channel list, dedicated collectors, X grade roster, lexicon, `profile.md` | human-editable, push-to-deploy |
+| X | self-hosted relay (serverless) → following timeline | raw text only, no official API. Tokens never leave the relay |
+| Brief authoring | the scheduled session's model — scoring + selection + prose | LLM owns curation judgment; deterministic Python wraps it |
+| Verification | `verify_brief` (network comparison) + `postcheck` (offline gate) | code stands between model output and publishing |
+| Delivery | **Telegram Bot API** (HTML mode, sendMessage) · optional **Notion API** archive | Telegram = push, Notion = best-effort archive — both free |
+| Storage | Two-branch git: config, `state/seen.json`, `state/last_run.json` on `main`; `briefs/`, collection records, verification ledgers, Obsidian notes, graph, `briefs.json` on `claude/brief-stream` | race-safe state plus a web/Obsidian-followable archive |
+| Graph layer | deterministic Obsidian export + relation/cluster builders (`networkx`) | rebuilds graph notes from brief artifacts without embeddings or paid vector DBs |
+| KakaoTalk relay | forwards Telegram messages into the open chat | no official API for KakaoTalk open-chat push |
 
-No vector DB. No external scoring service. The pipeline is intentionally cheap and small; Codex auth is used for the scheduled authoring run, while source/delivery credentials stay in repository secrets.
+No vector DB. No external scoring service. No paid APIs. Deliberately small.
 
 ---
 
@@ -505,100 +488,112 @@ No vector DB. No external scoring service. The pipeline is intentionally cheap a
 
 | Failure | Behavior |
 |---|---|
-| Source 5xx / timeout | Fetcher returns `[]` + warning log. Orchestrator records `failures[source_id]`. Other sources continue. |
-| arXiv rate limit (3s/req) | Per-source `RateLimiter` enforces inter-request delay. |
-| HuggingFace API schema change | `hf_papers` URL normalization to canonical `arxiv.org/abs/...` so cross-source dedup with `arxiv_ai` still works. |
-| Scholarly API quota / timeout | Semantic Scholar, OpenAlex, and Papers With Code fail open with source-level warnings; other academic sources continue. |
-| Reddit 429 / blocked RSS | Reddit smoke sources return `[]` and stay capped; they are never required for a slot to ship. |
-| OpenReview API challenge | Venue pages are watched through `vercel_watch` instead of assuming API access. |
-| Hallucinated claim risk | Step 8.5 fetches original URLs for load-bearing claims; unverifiable claims are stripped, rephrased, or cause item replacement. |
-| Stale topic leakage | `postcheck.py` rejects missing time signals and slot-window violations; Codex rewrites, replaces, or drops the topic before publish. |
-| Telegram chunk send failure | Per-message try/except + 1 retry with backoff. Failed message does not block subsequent messages. |
-| Notion API 5xx | Logged, brief is still delivered to Telegram. Notion archive is best-effort. |
-| Gmail connector missing | Gmail newsletter sources are disabled in config; if re-enabled without connector auth, status is summarized as `gmail_status=disabled` rather than noisy per-slot failures. |
-| YouTube RSS instability | `youtube_ai` is disabled until feed endpoints stabilize; no noisy per-slot failure. |
-| Codex auth missing | The workflow checks for `CODEX_ACCESS_TOKEN` or `CODEX_AUTH_JSON` before the authoring step and fails loudly instead of silently sending a weak brief. |
-| GitHub Actions early/late trigger | The workflow computes the KST slot, waits until the boundary when needed, and only publishes for 10:00 / 14:00 / 18:00 / 22:00 KST. |
-| GitHub Actions repo race | `state/seen.json` pushes to `main`; `push_brief_stream.sh` builds a temp index on `origin/claude/brief-stream` and fast-forward pushes, retrying on concurrent updates. |
-| Silent branch publish failure | `verify_main_brief.py` fetches the remote branch and confirms both `briefs/$DATE-$SLOT.md` and `obsidian/briefs/brief-$DATE-$SLOT.md` exist; missing files trigger a Telegram alert. |
-| Single bad URL in enrich | Per-item try/except, leaves `body_excerpt=""`, scoring continues. |
-| No env vars (TELEGRAM_*) | Delivery warns and exits 0 (does not crash the workflow). |
+| Channel 5xx / timeout | the collector returns `[]` + a warning and the health ledger records `error`. Other channels continue. |
+| A channel dead for days | past the consecutive-failure threshold it is self-repaired after publishing — repair within the site → replace with an equivalent → (last resort) disable. |
+| The previous run failed entirely | the interval start was not moved, so the next run's interval is that much longer (capped at 36 hours). What happened in between is not lost. |
+| Web publish (push) fails | three retries, then a Telegram alert. The interval start does not move, so the next run sees the same interval again. |
+| An old post reappears on a ranking site | if it is already in the first-seen ledger it is outside the interval. Even when seen for the first time, the original publication time is re-checked and it is written as "resurfacing" or dropped. |
+| An old post's modification time is updated | a modification time is not a surfaced time. Judged by first-collected time. |
+| Hallucinated-claim risk | the model checks against the source → `verify_brief` compares source, time, link, evidence and numbers in code → `postcheck` blocks publishing. |
+| Dead link | links are actually opened. If dead, swap to another collected URL or drop the topic. |
+| A number that is not in the source | exit 9. Fix or remove the number. |
+| A quiet interval (fewer than 3 topics) | relax scores → external supplement → backfill from the preceding 24 hours, in that order. Failing that, ship a short brief and record `floor_unmet`. |
+| X timeline read fails | a partial result comes through the per-account fallback paths, and the brief carries a "paths not received" line. `x_coverage` records the actual coverage. |
+| X relay auth expires | a path the scheduled session cannot fix — reported as not received, and the brief ships from the other channels. |
+| Telegram chunk send error | per-message try/except + one retry with backoff. A failed message does not block the next. |
+| Notion API 5xx | logged and skipped. Telegram still ships. Notion archive is best-effort. |
+| Concurrent push race | `state/*` rebases onto `main` and retries. `claude/brief-stream` is fast-forward pushed from a temp index on top of the remote tip, retrying on concurrent updates. |
+| Silent branch publish failure | the remote branch is checked for the brief and the Obsidian export. Telegram alert if missing. |
+| Body extraction fails for one URL | per-item try/except, `body_excerpt=""`, scoring continues. |
+| Missing env vars (TELEGRAM_*) | delivery logs a warning and exits 0 (does not kill the run). |
 
 ---
 
 ## Output format
 
-Brief markdown structure (slot file at `briefs/$DATE-$SLOT.md`):
+Brief markdown structure (`briefs/$DATE-$SLOT.md`):
 
 ```markdown
-# Trendchaser: 4월 30일 10시 기준 최신 AI/Dev 소식
+# Trendchaser: 12월 13일 10시 기준 최신 AI/Dev 소식!
 
 <!-- TG-SPLIT -->
 
-## [AI] 🚀 모델 SDK 공개
+## [AI] 에이전트 SDK 정식 공개
 
-▸ 무엇: Anthropic이 새 모델 SDK를 공개.
-▸ 새 점: 도구 호출과 메모리 관리를 한 단계 추상화.
-▸ 의의: agent framework와 기존 API 사이의 간극을 줄임.
+▸ 무엇: 도구 호출과 메모리를 한 단계 추상화한 공식 SDK가 나왔다.
+▸ 새 점: 기존 API 위에서 장기 실행 작업을 중단·재개할 수 있다.
+▸ 쓸모: 직접 짠 에이전트 루프를 걷어낼 수 있다.
 
 <!-- DETAIL -->
-
 웹사이트에만 실리는 확장 해설 3-4문단. 배경, 핵심 내용, 작동 방식,
-의의와 한계를 bullet 카드보다 길게 설명한다.
+의의와 한계를 Telegram card보다 길게 설명한다.
 
-(출처: anthropic_news — https://www.anthropic.com/news/agent-sdk — 2시간 전)
+(출처: anthropic_news — https://www.anthropic.com/news/... — 2026-12-13 09:40 KST, 약 0시간 전)
 
 <!-- TG-SPLIT -->
 
-## [General] 런타임 릴리스
+## [Dev] 런타임 릴리스
 
 ▸ 무엇: ...
 
 <!-- TG-SPLIT -->
 
-> 생성 2026-04-30 10:02 KST · 직전 슬롯 이후 13시간 스캔 · raw 201 → dedup 190 → 선정 7
+> 생성 2026-12-13 10:04 KST · 직전 브리프 이후 12시간 · 후보 5,210 → 구간 안 412 → dedup 371 → 선정 8
+> ⚠ 이번 회차에 받지 못한 경로: X 팔로잉 (빈 응답)
+
+<!-- TG-SPLIT -->
 
 ---
-*Failed sources: 없음*
-*Diagnostics: top_signal=anthropic_news(2.43), oldest_picked=8h ago · hallu_fetched=8, hallu_fetch_failed=0*
+*Failed sources: 없음 · dedup_skipped: 41*
+*Diagnostics: top_signal=anthropic_news(2.40), since_basis=last_run, health={ok=1391 empty=58 blocked=21 dead=9 error=9}, crossref=2, hallu_fetched=8, hallu_fetch_failed=0, x_coverage=61/164 · newest=2026-12-13T00:52 · path=timeline*
 <!-- TC-SCORES {"1":{"signal":90,"affinity":85,"recency":100,"novelty":100,"velocity":50,"freshness":100}} -->
 ```
 
-Telegram receives one message per `<!-- TG-SPLIT -->` topic segment. The `<!-- DETAIL -->` section, diagnostics footer, and `TC-SCORES` comment are stripped from Telegram but remain in the brief file and website archive.
+The numbers above are illustrative.
+
+- **There is one source-line format**: `(출처: {source_id} — {collected URL} — YYYY-MM-DD HH:MM KST, 약 N시간 전)`. The URL is exactly the one collected in this run; the time is written by a tool from the collection record. A topic that came from a ranking or aggregator says in its body what that time refers to ("circulating in the community right now").
+- The **paths-not-received** line appears only when a dedicated collector failed, and it goes out over Telegram too.
+- Telegram receives one message per `<!-- TG-SPLIT -->` segment: N topics means title + N topics + the collection line = N+2 messages. The `<!-- DETAIL -->` section, the diagnostics footer and the `TC-SCORES` comment are stripped from Telegram and remain only in the brief file and the web archive.
 
 ---
 
 ## Telemetry & validation
 
-Current PRISMA-Codex validation gates:
-
-| Test | Result |
+| Record | Content |
 |---|---|
-| Fetch/dedupe/enrich/shortlist artifacts | `state/raw/$DATE-$SLOT.{json,dedup.json,enriched.json,shortlist.json}` |
-| Hallucination loop record | footer must include `hallu_fetched=N, hallu_fetch_failed=M` |
-| Postcheck | validates topic time signals, slot-window freshness, and hallucination-loop record |
-| Publish check | confirms canonical brief + Obsidian export exist on `origin/claude/brief-stream` |
-| Website bridge | `push_brief_stream.sh` rebuilds `briefs.json` for `taewoopark.com/trendchaser` |
-| Delivery self-tests | cover HTML escaping, underscore URLs, split markers, chunk fallback, Notion blocks, env-missing exit 0 |
+| Run artifacts | raw collection, dedup, body excerpts, shortlist and the verification ledger are kept on `claude/brief-stream` for every run |
+| Interval basis | footer `since_basis=last_run / capped / fallback` — where the interval start came from |
+| Channel health | footer `health={ok= empty= blocked= dead= error=}` plus the per-run health ledger |
+| X coverage | footer `x_coverage=accounts with a new post/accounts followed · newest · path` |
+| Verification record | footer `hallu_fetched=N, hallu_fetch_failed=M`; dropped topics as `postcheck_dropped=N(reason)` |
+| Publish gate | nothing ships unless it prints `postcheck OK: N topics, M inside the interval` |
+| Publish check | confirms the canonical brief + Obsidian export exist on the remote `claude/brief-stream` |
+| Website bridge | the publish step regenerates `briefs.json` for `taewoopark.com/trendchaser` |
+| Channel change log | every repair, replacement and disable is one line with its reason |
 
-Live operation: PRISMA-Codex runs four times a day at 10:00 / 14:00 / 18:00 / 22:00 KST. Recent live briefs show the full card/detail format, `hallu_*` diagnostics, `TC-SCORES` footer used by the website, and a generation footer marked `by Codex`.
+The implementation repo's offline self-tests (28 modules covering interval judgment, channel sniffing, the verification gates, self-repair, X collection, delivery formatting and more) and the relay's unit tests run on every change. The 2026-12-13 revision landed on `main` with all of them passing.
 
 ---
 
 ## Design principles
 
-- **News-brief tone, not LinkedIn tone.** Compact topic cards plus grounded detail. No bullet salad, no "thought leadership," no empty adjectives like "groundbreaking."
-- **Hour-resolution recency.** A story published 3 hours ago beats one from yesterday — even if yesterday's was technically "more relevant." Stale wins are not wins.
-- **Cumulative deduplication.** A 14-day rolling window over every brief ever sent. Repeats die at source.
-- **Source URL integrity.** Only URLs the fetcher actually collected. No synthesizing, no shortening, no replacing with search results. If verification fails, the item is dropped.
-- **Failure isolation.** A 503 on HuggingFace does not take down the GitHub trending feed. Each source is best-effort; the pipeline ships what it has.
-- **Push to deploy.** Edit `profile.md` or `sources.yaml`, push to `main`, the next slot picks up the change. No restart, no redeploy.
+- **Only what newly surfaced.** The yardstick is "since the last brief", not "the last 24 hours". A good post that was already visible last time is not news.
+- **News-brief tone, not LinkedIn tone.** Compact topic cards plus grounded detail. No bullet salad, no "thought leadership", no "groundbreaking" filler adjectives.
+- **The model writes; code checks.** Sources, times, links and numbers are guaranteed by comparison with the collection record, not by the model's attentiveness. Times are never written by hand.
+- **Primary sources first.** For the same event, the party's own announcement is the source. Reports, rankings and reposts are signals of discovery and spread, not evidence of fact.
+- **Cumulative dedup.** A 14-day rolling window over every brief that shipped. Same event, different URL — still once.
+- **Source URL integrity.** Only URLs the collector actually gathered. No synthesized, shortened, or search-result substitutes. Failed verification means the topic is dropped.
+- **Failure isolation and visibility.** One channel failing does not drag down another. Paths that could not be read are written into the brief, not hidden.
+- **It repairs itself.** A dead channel is repaired or replaced before the next run. No human watches 1,488 channels.
+- **Push to deploy.** Edit `profile.md`, the channel list or the lexicon, push to `main`, and the next slot picks it up. No restart, no redeploy.
 
 ---
 
 ## Project status
 
-Live operation. PRISMA-Codex runs four times a day at 10:00 / 14:00 / 18:00 / 22:00 KST and broadcasts to the KakaoTalk open chat linked above.
+Live. Scheduled sessions run at 10:00 / 14:00 / 18:00 / 22:00 KST daily and deliver to the KakaoTalk open chat above and to the [web archive](https://taewoopark.com/trendchaser).
+
+The 2026-12-13 revision (interval model, the two `[AI]`/`[Dev]` sections, 1,488 channels, verification gates, channel self-repair, the X following timeline) applies from the 10:00 slot on December 13. The X timeline path was checked against live responses, including paging to the next page, right after deployment; its stability across regular runs is being watched for a few more days, and the per-account fallback paths stay in place meanwhile.
 
 ---
 
@@ -608,6 +603,7 @@ User-facing change logs for every revision that affects what shows up in the bri
 
 | Date | Note | Headline |
 |---|---|---|
+| 2026-12-13 | [`releases/2026-12-13.md`](./releases/2026-12-13.md) · [한국어](./releases/2026-12-13.ko.md) | The interval model — only what surfaced since the last brief. Two sections (`[AI]`/`[Dev]`), 184 → 1,488 channels, verification gates, channel self-repair, the X following timeline of 164 accounts |
 | 2026-07-07 | [`releases/2026-07-07.md`](./releases/2026-07-07.md) · [한국어](./releases/2026-07-07.ko.md) | PRISMA-Codex migration - GitHub Actions + Codex auth, 184 effective enabled channels, academic/source expansion, cross-source confirmation, and stricter scheduled-slot guards |
 | 2026-06-12 | [`releases/2026-06-12.md`](./releases/2026-06-12.md) · [한국어](./releases/2026-06-12.ko.md) | Current PRISMA loop documented - 67 enabled channels, X follow-list fan-out, topic-card briefs, hallucination verification, GraphRAG export, and ff-only `brief-stream` publishing |
 | 2026-05-11 | [`releases/2026-05-11.md`](./releases/2026-05-11.md) · [한국어](./releases/2026-05-11.ko.md) | Freshness gates land — old articles stop being tagged as "just published," dead Meta/Mistral RSS replaced with live release atoms, X channels start flowing again |
@@ -636,5 +632,5 @@ Other things I'm building:
 ---
 
 <p align="center">
-  <sub>Trendchaser — disperse, score, converge.</sub>
+  <sub>Trendchaser — disperse, gate by interval, converge.</sub>
 </p>

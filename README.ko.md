@@ -9,7 +9,7 @@
   <img src="https://img.shields.io/badge/status-live-000000?style=flat-square&labelColor=000000&color=333333" alt="Status">
   &nbsp;
   <img src="https://img.shields.io/badge/Python_3.11+-000000?style=flat-square&logo=python&logoColor=white&labelColor=000000" alt="Python 3.11+">
-  <img src="https://img.shields.io/badge/Codex_%2B_GitHub_Actions-000000?style=flat-square&logo=openai&logoColor=white&labelColor=000000" alt="Codex + GitHub Actions">
+  <img src="https://img.shields.io/badge/Cloud_scheduled_sessions-000000?style=flat-square&labelColor=000000" alt="Cloud scheduled sessions">
   <img src="https://img.shields.io/badge/feedparser-000000?style=flat-square&labelColor=000000" alt="feedparser">
   <img src="https://img.shields.io/badge/trafilatura-000000?style=flat-square&labelColor=000000" alt="trafilatura">
   <img src="https://img.shields.io/badge/requests-000000?style=flat-square&labelColor=000000" alt="requests">
@@ -17,17 +17,20 @@
   <img src="https://img.shields.io/badge/lxml-000000?style=flat-square&labelColor=000000" alt="lxml">
   &nbsp;
   <img src="https://img.shields.io/badge/Telegram_HTML-000000?style=flat-square&logo=telegram&logoColor=white&labelColor=000000" alt="Telegram HTML">
-  <img src="https://img.shields.io/badge/Notion_API-000000?style=flat-square&logo=notion&logoColor=white&labelColor=000000" alt="Notion API">
   <img src="https://img.shields.io/badge/KakaoTalk_relay-000000?style=flat-square&logo=kakaotalk&logoColor=FEE500&labelColor=000000" alt="KakaoTalk relay">
   <img src="https://img.shields.io/badge/Obsidian_sync-000000?style=flat-square&logo=obsidian&logoColor=white&labelColor=000000" alt="Obsidian sync">
+  <img src="https://img.shields.io/badge/Notion_API-000000?style=flat-square&logo=notion&logoColor=white&labelColor=000000" alt="Notion API">
   &nbsp;
+  <img src="https://img.shields.io/badge/RSS_%2F_Atom-000000?style=flat-square&logo=rss&logoColor=white&labelColor=000000" alt="RSS / Atom">
+  <img src="https://img.shields.io/badge/GitHub_releases-000000?style=flat-square&logo=github&logoColor=white&labelColor=000000" alt="GitHub releases">
+  <img src="https://img.shields.io/badge/PyPI-000000?style=flat-square&logo=pypi&logoColor=white&labelColor=000000" alt="PyPI">
+  <img src="https://img.shields.io/badge/npm-000000?style=flat-square&logo=npm&logoColor=white&labelColor=000000" alt="npm">
   <img src="https://img.shields.io/badge/HuggingFace-000000?style=flat-square&logo=huggingface&logoColor=white&labelColor=000000" alt="HuggingFace">
   <img src="https://img.shields.io/badge/arXiv-000000?style=flat-square&logo=arxiv&logoColor=white&labelColor=000000" alt="arXiv">
-  <img src="https://img.shields.io/badge/GitHub_Trending-000000?style=flat-square&logo=github&logoColor=white&labelColor=000000" alt="GitHub Trending">
   <img src="https://img.shields.io/badge/Hacker_News-000000?style=flat-square&logo=ycombinator&logoColor=white&labelColor=000000" alt="Hacker News">
-  <img src="https://img.shields.io/badge/Semantic_Scholar-000000?style=flat-square&labelColor=000000" alt="Semantic Scholar">
-  <img src="https://img.shields.io/badge/OpenAlex-000000?style=flat-square&labelColor=000000" alt="OpenAlex">
-  <img src="https://img.shields.io/badge/RSS-000000?style=flat-square&logo=rss&logoColor=white&labelColor=000000" alt="RSS">
+  <img src="https://img.shields.io/badge/YouTube-000000?style=flat-square&logo=youtube&logoColor=white&labelColor=000000" alt="YouTube">
+  <img src="https://img.shields.io/badge/Bluesky-000000?style=flat-square&logo=bluesky&logoColor=white&labelColor=000000" alt="Bluesky">
+  <img src="https://img.shields.io/badge/X_following-000000?style=flat-square&logo=x&logoColor=white&labelColor=000000" alt="X following">
 </p>
 
 > *"다 읽는 건 불가능하고, 다 안 읽으면 진짜로 일어나고 있는 변화를 놓친다."*
@@ -44,7 +47,7 @@
 > 실제 서빙되는 실시간 정보들은 카카오톡 오픈채팅방에서 확인할 수 있습니다 (익명 가입 가능):
 > **→ https://open.kakao.com/o/pfQMgHsi**
 >
-> 구현 소스는 비공개입니다. 본 레포는 설계·소스·파이프라인을 문서화합니다.
+> 구현 소스(PRISMA)는 비공개입니다. 본 레포는 설계·소스·파이프라인을 문서화합니다.
 
 ---
 
@@ -52,38 +55,43 @@
 
 1. [받는 사람의 입장에서](#받는-사람의-입장에서)
 2. [왜 prism인가](#왜-prism인가)
-3. [어떻게 도착하는가](#어떻게-도착하는가)
-4. [Architecture](#architecture)
-5. [파이프라인 단계](#파이프라인-단계)
-6. [소스 카탈로그](#소스-카탈로그)
-7. [점수화 공식](#점수화-공식)
-8. [기술 스택](#기술-스택)
-9. [장애 모드 & 회복력](#장애-모드--회복력)
-10. [출력 포맷](#출력-포맷)
-11. [Telemetry & 검증](#telemetry--검증)
-12. [설계 원칙](#설계-원칙)
-13. [릴리즈 노트](#릴리즈-노트)
-14. [Author](#author)
+3. [무엇이 "새 소식"인가 — 구간 모델](#무엇이-새-소식인가--구간-모델)
+4. [어떻게 도착하는가](#어떻게-도착하는가)
+5. [Architecture](#architecture)
+6. [파이프라인 단계](#파이프라인-단계)
+7. [틀리지 않게 하는 장치](#틀리지-않게-하는-장치)
+8. [소스 카탈로그](#소스-카탈로그)
+9. [채널이 죽었을 때 — 자가 복구](#채널이-죽었을-때--자가-복구)
+10. [점수화 공식](#점수화-공식)
+11. [기술 스택](#기술-스택)
+12. [장애 모드 & 회복력](#장애-모드--회복력)
+13. [출력 포맷](#출력-포맷)
+14. [Telemetry & 검증](#telemetry--검증)
+15. [설계 원칙](#설계-원칙)
+16. [진행 상태](#진행-상태)
+17. [릴리즈 노트](#릴리즈-노트)
+18. [Author](#author)
 
 ---
 
 ## 받는 사람의 입장에서
 
-하루 네 번, 짧은 뉴스 브리프가 폰으로 도착한다. 한 항목은 헤드라인, 3-4개의 `▸` 라벨 bullet, 그리고 출처 링크를 갖춘 압축 topic card다. 웹 archive에는 더 긴 `DETAIL` 해설이 함께 남는다.
+하루 네 번, 짧은 뉴스 브리프가 폰으로 도착한다. 다루는 것은 한 가지다 — **직전 브리프와 지금 브리프 사이에 새로 뜬 AI·개발 소식.** "최근 24시간의 좋은 글"이 아니라 "지난번 이후 달라진 것"이다.
+
+토픽 하나가 메시지 하나다. 헤드라인, 한 문장짜리 `▸` 불릿 3-4개, 링크 두 개.
 
 ```
-<!-- TG-SPLIT -->
+[AI] Anthropic, 에이전트 SDK 정식 공개
 
-## [AI] Anthropic, 새 모델 SDK 공개
-
-▸ 무엇: Anthropic이 자체 에이전트 SDK를 정식 공개했다.
-▸ 새 점: 기존 API 위에서 도구 호출과 메모리를 한 단계 추상화했다.
-▸ 의의: agent workflow를 직접 엮던 팀의 glue code를 줄인다.
-▸ 다음 행동: 기존 tool-calling wrapper와 SDK 경계를 비교할 만하다.
+▸ 무엇: 도구 호출과 메모리를 한 단계 추상화한 공식 SDK가 나왔다.
+▸ 새 점: 기존 API 위에서 장기 실행 작업을 중단·재개할 수 있다.
+▸ 쓸모: 직접 짠 에이전트 루프를 걷어낼 수 있다.
 
 🔗 자세히: https://taewoopark.com/trendchaser/...
-🔗 원문: https://anthropic.com/news/...
+🔗 원문: https://www.anthropic.com/news/...
 ```
+
+[웹 archive](https://taewoopark.com/trendchaser)에는 같은 토픽에 3-4문단의 해설과, 그 소식이 언제 떴는지를 적은 출처 줄이 함께 남는다. 섹션은 `[AI]`와 `[Dev]` 둘뿐이다.
 
 신문 읽듯 읽으면 된다. 직접 돌리는 건 아무것도 없다.
 
@@ -95,386 +103,359 @@
 
 Trendchaser는 당신의 일일 AI/Dev 피드에 대해 그 두 번째 프리즘 역할을 한다.
 
+매일 도착하는 빔은 이미 너무 넓다. AI 랩의 발표, 개발 도구의 릴리스 노트, 패키지 레지스트리, 논문 목록, Hacker News, 큐레이터의 뉴스레터, 한국·중국 매체, X의 타임라인까지. Trendchaser는 그 전체를 펼친 다음, 지난번 이후 새로 뜬 것만 남겨 하루 네 번의 짧은 브리프로 다시 모은다.
+
 ```
    sources ──┐
    sources ──┤        ╱╲          ╲   ╱
    sources ──┼──────▶ ╱  ╲ ──────▶ ╲ ╱ ──▶  brief
    sources ──┤       ╱    ╲        ╳
    sources ──┘      ╱──────╲      ╱ ╲
-                  분산 + 점수화      수렴
+                분산 + 구간 판정      수렴
 ```
+
+---
+
+## 무엇이 "새 소식"인가 — 구간 모델
+
+2026-12 개정의 중심이다. 이전에는 슬롯마다 고정된 lookback 창(아침 13시간, 그 외 5시간)과 "발행 24시간 이내" 컷으로 신선도를 판정했다. 지금은 브리프마다 **수집 구간**이 하나 있고, 그 구간 안에 뜬 것만 소식이다.
+
+- **시작점** = 직전에 *발행된* 브리프가 수집을 시작한 시각. 슬롯 시각표가 아니라 실제 기록(`state/last_run.json`)이다. 앞 회차가 실패했으면 구간이 그만큼 길어지고(최대 36시간), 기록이 없으면 슬롯별 기본값(아침 13시간, 그 외 5시간)을 쓴다.
+- **통과 조건** = `시작점 < 뜬 시각 ≤ 지금`.
+- **뜬 시각**(`surfaced_at`)은 채널의 성격에 따라 다르게 잡는다.
+
+| 채널 | 뜬 시각 |
+|---|---|
+| 발행 시각을 분 단위로 주는 직접 피드 (블로그·릴리스·뉴스룸) | 발행 시각 |
+| 순위·집계·큐레이션 (Hacker News, 트렌딩, 논문 큐레이션) | Trendchaser가 **처음 수집한** 시각 |
+| 날짜만 주거나 시각이 없는 목록 (changelog 페이지 등) | 처음 수집한 시각. 단 원문 날짜가 오래됐으면 제외 |
+| 발행 시각 없이 "마지막 수정 시각"만 주는 피드 | 처음 수집한 시각. 예전 글을 오늘 고친 것은 소식이 아니다 |
+| 여러 글에 똑같은 시각이 찍힌 피드 (피드를 만든 시각, 일괄 수정) | 시각 없음으로 취급. 일괄 수정 묶음은 올리지 않는다 |
+
+처음 수집한 시각은 작은 장부(first-seen ledger)에 남는다. 채널을 처음 붙인 날에는 그 채널의 기존 목록 전체가 "기준선"으로 등록될 뿐 소식으로 올라오지 않는다. 한 번 탈락한 항목은 같은 구간의 재실행에서도 다시 올라오지 않는다.
+
+이 모델이 막는 것은 세 가지다. 2주 묵은 글이 순위 사이트에 다시 올라와 "방금 공개"로 읽히는 일, 오래된 문서의 수정 시각이 새 발행처럼 보이는 일, 그리고 한 회차가 빠졌을 때 그 사이의 소식이 통째로 사라지는 일.
+
+시각은 사람이든 모델이든 손으로 쓰지 않는다. 출처 줄의 시각은 수집 기록에서 도구가 써 넣는다.
 
 ---
 
 ## 어떻게 도착하는가
 
-하루 네 슬롯 (KST).
+하루 네 슬롯 (KST). 슬롯은 분량과 파일 이름을 정할 뿐이고, 무엇이 실리는지는 위의 구간 모델이 정한다.
 
-| 슬롯 | 시각 | Lookback 창 | 구성 |
+| 슬롯 | 시각 | 정원 | 보통의 구간 |
 |---|---|---|---|
-| **morning** | 10:00 | 직전 13시간 | 최대 AI 6 + general 4 |
-| **afternoon** | 14:00 | 직전 5시간 | 최대 AI 4 + general 3 |
-| **evening** | 18:00 | 직전 5시간 | 최대 AI 4 + general 3 |
-| **night** | 22:00 | 직전 5시간 | 최대 AI 4 + general 3 |
+| **morning** | 10:00 | 최대 AI 6 + Dev 4 | 전날 22시 이후 — 미국·유럽의 하루 |
+| **afternoon** | 14:00 | 최대 AI 4 + Dev 3 | 10시 이후 |
+| **evening** | 18:00 | 최대 AI 4 + Dev 3 | 14시 이후 — 아시아 마감 |
+| **night** | 22:00 | 최대 AI 4 + Dev 3 | 18시 이후 — 미국 오전 |
 
-Lookback 창은 슬롯 간격에 맞춰 한 기사가 최대 한 브리프에만 들어가도록 튜닝되어 있다. 구성 수는 상한이지 채워야 하는 할당량이 아니다: 신선한 후보가 적으면 묵은 trending으로 채우지 않고 짧게 보낸다. 14일 누적 dedup으로 소스 단계에서 중복을 제거한다. 한 소스가 죽어도 나머지는 그대로 송출된다.
+정원은 상한이지 채워야 하는 할당량이 아니다. 구간 안에 쓸 만한 소식이 적으면 적게 보낸다. 다만 최소 3개는 채우려고 순서대로 시도한다 — 점수 기준 완화 → 외부 검색으로 구간 안의 1차 발신 보강 → (그래도 모자라면) 구간 직전 24시간 안의 소식을 모자란 수만큼만. 구간이 정말 조용했다면 3개를 넘겨 채우지 않는다.
+
+발행 순서는 **웹 → 기록 → Telegram → 볼트 → 채널 점검**이다. 웹 반영이 실패하면 구간 시작점을 옮기지 않으므로 다음 회차가 같은 구간을 다시 본다. 14일 누적 dedup으로 한 사건은 한 번만 실린다. 한 채널이 죽어도 나머지는 그대로 송출된다.
 
 ---
 
 ## Architecture
 
-PRISMA-Codex가 GitHub Actions와 Codex auth를 통해 매 슬롯 전체 파이프라인을 서버 사이드에서 실행한다 — 운영자의 컴퓨터는 꺼져 있어도 된다. 현재 루프는 여섯 macro 단계에 검증·export·publish gate가 붙은 형태다: fetch · deduplicate · enrich+shortlist · score+editorial review · write+postcheck · publish+deliver.
+클라우드의 예약 세션(Claude Code)이 매 슬롯 전체 파이프라인을 서버 사이드에서 실행한다 — 운영자의 컴퓨터는 꺼져 있어도 된다. 결정형 Python이 수집·구간 판정·중복 제거·검증·발행을 맡고, 모델은 그 사이에서 후보를 읽고 고르고 쓰는 일만 한다. 모델이 쓴 문장은 검증 관문 두 개를 통과해야 나간다.
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/architecture-dark.svg">
-    <img alt="Trendchaser 시스템 아키텍처 - X following fan-out을 계정별로 센 실효 enabled 채널 184개를 fetch, deduplicate, enrich, score, write, validate, publish, deliver gate로 통과시킨 뒤 main과 claude/brief-stream 두 브랜치에 저장하고 Telegram, KakaoTalk, Obsidian, graph layer, 선택적 Notion archive로 보낸다." src="./assets/architecture.svg" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/flow-map.ko-dark.svg">
+    <img alt="Trendchaser 신호 흐름 노드 맵. 입력 네 가지(채널 목록 1,488개, 전용 수집기, X 팔로잉 타임라인 164계정, 직전 회차의 상태)가 수집으로 모이고, 구간 판정, 주제 거르기, 중복 제거, 본문 읽기, 후보 추리기를 지난다. 선별·작성 단계가 [AI]/[Dev] 토픽을 쓰면 검증 단계가 출처·시각·링크·근거·수치를 수집 기록과 대조하고, 걸린 토픽은 고치거나 빼고 다시 검증한다. 발행 관문을 통과하면 웹, 기록, Telegram(카카오톡 오픈채팅으로 중계), 볼트, 채널 점검 순서로 발행한다. 새 구간 시작점·이미 본 항목·고쳐진 채널 목록은 다음 회차로 넘어간다." src="./assets/flow-map.ko.svg" width="100%">
   </picture>
 </p>
 
 | # | 단계 | 하는 일 |
 |--:|---|---|
-| 1 | **Fetch** | X following fan-out을 계정별로 세면 실효 enabled 채널 184개 병렬 폴링; 설정상 enabled entry는 101개; 각 소스 best-effort, 장애 격리 |
-| 2 | **Deduplicate** | 14일 영구 상태, batch 내 소스 간, brief-stream overlay, stray branch overlay, 의미 기반 브리프 history 스캔 |
-| 3 | **Enrich + Shortlist** | 상위 45개 후보 본문 추출 후 deterministic 3배수 shortlist; source·aggregator·trending cap 적용 |
-| 4 | **Score + Review** | `profile.md` 기준 6축 합성, source tier gate, stale-trending 룰, 환각/source 검증 루프 |
-| 5 | **Write + Validate** | Telegram용 split topic card, 웹 전용 상세 해설, `TC-SCORES`, freshness/time/검증 기록 postcheck |
-| 6 | **Publish + Deliver** | `main` state 업데이트, ff-only `claude/brief-stream` publish, Obsidian/GraphRAG export, Telegram push → KakaoTalk relay, 선택적 Notion archive |
+| 1 | **수집** | 채널 1,488개와 전용 수집기를 병렬로 읽는다(약 2분). 채널별 결과를 `ok / empty / blocked / dead / error`로 기록 |
+| 2 | **구간 판정** | 항목마다 뜬 시각을 붙이고 구간 밖은 버린다 |
+| 3 | **주제 거르기** | 범위가 넓은 매체의 글은 AI·개발 어휘가 있을 때만 통과 |
+| 4 | **중복 제거** | 같은 회차 안, 그리고 최근 14일 브리프와 주소·제목 기준으로 |
+| 5 | **본문 읽기** | 상위 60개의 원문을 받아 발췌 |
+| 6 | **후보 추리기** | 채널 가중치 × 신호, 관련도, 신선도, 확산 속도로 정원의 3배수 후보를 만든다 |
+| 7 | **선별 · 작성** | 세션(모델)이 후보를 읽고 점수를 매기고 `[AI]`/`[Dev]` 토픽을 쓴다 |
+| 8 | **검증** | 출처·시각·링크·근거·수치를 수집 기록·원문과 대조. 걸리면 고치거나 빼고 다시 (최대 3회) |
+| 9 | **발행 관문** | 네트워크 없이 장부와 브리프를 대조. 하나라도 걸리면 발행하지 않는다 |
+| 10–13 | **발행** | 웹(`briefs.json`) → 기록(`main`) → Telegram → KakaoTalk 중계 → Obsidian 볼트 |
+| 14 | **채널 점검** | 죽은 채널을 복구 → 교체 → (최후) 끄기. 다음 회차부터 적용 |
 
-Two-branch 게시 전략: `state/seen.json`은 `main`에 (다음 실행이 최신 dedup 상태를 봄), 브리프·raw snapshot·Obsidian note·graph layer·`briefs.json`은 `claude/brief-stream`에 누적되어 Obsidian과 웹사이트가 그 브랜치를 follow.
+Two-branch 게시 전략: 코드·설정·`state/seen.json`·`state/last_run.json`은 `main`에(다음 회차가 최신 dedup 상태와 구간 시작점을 본다), 브리프·수집 기록·검증 장부·Obsidian 노트·graph layer·`briefs.json`은 `claude/brief-stream`에 누적되어 Obsidian과 웹사이트가 그 브랜치를 follow한다.
 
 ---
 
 ## 파이프라인 단계
 
-### 1. Fetch
+### 1. 수집
 
-enabled fetcher 계열 20개(`rss`/Atom, `arxiv`, `semantic_scholar`, `openalex`, `paperswithcode`, `conference_schedule`, `proceedings_page`, `hn`, `hn_search`, `hf_papers`, `hf_models` [trending/new mode], `github_trending`, `github_search`, `sitemap`, `hf_posts`, `bluesky_search`, `mastodon`, `reddit_rss`, `vercel_x`, `vercel_watch`)를 병렬 수집. 소스별 `RateLimiter` (arxiv 3.0초, GitHub API 1.0초, 그 외 0.2초 default). `ThreadPoolExecutor(max_workers=5)`. 각 fetcher는 `list[Item]`을 반환하고 raise 금지 — 실패는 orchestrator의 `failures[]` 배열로 수집.
+입력은 세 갈래다.
 
-URL canonicalization은 `canonicalize_url`(UTM/tracking 파라미터 제거, host 소문자, 끝 슬래시 정규화). Title은 NFKD + 소문자 + 공백 정규화. Item ID = `sha1(canonical_url)[:40]`.
+- **채널 목록** — 한 줄이 한 채널인 설정 파일. 1,488개 채널, 호스트 807곳. 형식이 제각각이라(RSS/Atom, JSON API, Markdown changelog, 날짜가 붙은 HTML 목록, 사이트맵) 수집기 하나가 응답 내용을 보고 형식을 판별한다. GitHub 릴리스는 실행 환경에서 github.com이 막혀 있어 릴리스 미러·PyPI·npm·raw 파일 경로로 읽는다.
+- **전용 수집기** — 목록의 한 줄로 표현되지 않는 것들: Hugging Face 논문·모델·포스트, Hacker News(상위·속보·AI 검색), Anthropic 사이트맵, Bluesky·Mastodon 검색.
+- **X 팔로잉 타임라인** — 아래 [X](#x--팔로잉-타임라인) 참조.
 
-### 2. Deduplicate
+`ThreadPoolExecutor`로 병렬 수집하고 호스트별로 요청 간격을 둔다. 각 수집기는 raise하지 않는다 — 실패는 `failures[]`와 채널별 건강 기록으로 모인다. 채널별 결과(`ok / empty / blocked / dead / error`)는 회차마다 건강 장부에 쌓여 [자가 복구](#채널이-죽었을-때--자가-복구)의 근거가 된다.
 
-3단 dedup:
+URL은 canonicalize한다(UTM/tracking 파라미터 제거, host 소문자, 끝 슬래시 정규화). Title은 NFKD + 소문자 + 공백 정규화. Item ID = `sha1(canonical_url)[:40]`.
 
-1. **영구 dedup** — `state/seen.json`이 최근 14일 모든 item ID + `title_norm` 보유. 둘 중 하나만 매치해도 신규 item drop.
-2. **소스 간 batch 내부** — 같은 `id` 또는 `title_norm`가 여러 소스에서 등장하면 weight 최고치 1개만 유지.
-3. **브리프 history dedup** — Step 1에서 `origin/claude/brief-stream`과 최근 stray legacy `claude/*` branch를 worktree에 overlay한 뒤, Codex가 최근 14일치 `briefs/*.md`를 URL/title overlap과 의미 기반 content-entity match로 스캔. URL/title match 또는 Jaccard ≥ 0.6이면 drop, URL이 달라도 회사 + 제품 + 버전/사건어가 같은 동일 사건이면 drop.
-4. **교차 소스 entity 확인** — DOI, arXiv ID, OpenReview ID, GitHub repo, Hugging Face model ID, 모델/릴리즈명, 정규화 title fallback을 `cross_confirm_key`로 묶는다. 독립 entity 2곳 이상에서 같은 항목이 잡히면 `cross_confirm_count` / `cross_confirm_sources` metadata와 ranking boost를 받지만, freshness·원본 URL 무결성·환각 검증 gate는 우회하지 못한다.
+### 2. 구간 판정
 
-### 3. Enrich
+항목마다 `surfaced_at`(뜬 시각)과 `time_basis`(`published` 또는 `first_seen`)를 붙이고, `시작점 < surfaced_at ≤ 지금`을 통과한 것만 남긴다. 순위·집계·날짜만 있는 목록은 first-seen 장부를 조회해 "우리가 처음 본 시각"으로 판정한다. 채널을 새로 붙였거나 교체한 회차에는 그 채널의 목록이 기준선으로만 등록된다.
 
-Pre-rank: `(effective source weight × normalized score) + 0.3 × normalized velocity`로 정렬해 상위 45개 선택. 트렌딩 소스(`github_trending_*`, `hf_models_trending`)에는 **novelty multiplier**를 곱해 오래된 repo의 단발성 hype를 페널티화한다 — `created_at` 기준 ≤7d 1.3× / ≤30d 1.0× / ≤90d 0.7× / >90d 0.4×. 각 항목에 대해 `trafilatura.fetch_url + extract`로 본문 추출, 1500자로 truncate해 `body_excerpt`에 저장. Fail-open: 항목별 try/except, 실패 시 `body_excerpt=""`.
+### 3. 주제 거르기
 
-`SKIP_TRAFILATURA_SOURCES = {arxiv_ai, youtube_ai, hf_papers, hf_models_trending, hf_models_new, github_trending_*}` — 이 소스들은 upstream summary가 DOM 추출보다 정확하므로 우회.
+종합 매체·종합 기술지처럼 범위가 넓은 채널(`general` 115개)의 글은 AI·개발 어휘 사전에 걸릴 때만 통과한다. 랩 블로그·릴리스 피드 같은 `core` 채널(1,373개)은 거르지 않는다. 섹션이 정해지지 않은 채널(`auto`)은 이 사전으로 글마다 `[AI]`/`[Dev]`를 판정한다.
 
-`ThreadPoolExecutor(max_workers=8)`. 45개 cap은 뒤의 환각 검증 루프에서 item을 drop하고 대체 후보를 승격할 때, 대체 후보에도 본문 context가 있도록 둔 여유분이다.
+### 4. 중복 제거
 
-이후 **Shortlist 단계**에서 3배수 pool을 만든다: morning AI 18 / general 12, 그 외 슬롯 AI 12 / general 9. 결정형 룰이 Tier-S AI 후보 1개를 강제하고, 주요 repo release를 별도 보호하며, General dev-primary를 약한 aggregator보다 우선하고, aggregator / Tier-D / trending cap을 brief 작성 전 코드 단계에서 적용한다.
+1. **영구 dedup** — `state/seen.json`이 최근 14일 동안 실린 item ID + `title_norm`을 보유. 둘 중 하나만 매치해도 drop.
+2. **회차 내부** — 같은 `id` 또는 `title_norm`이 여러 채널에서 등장하면 가중치가 가장 높은 1개만 유지.
+3. **브리프 history** — 최근 14일치 브리프 본문과 URL/제목 overlap(Jaccard ≥ 0.6), 그리고 의미 기반 content-entity match(회사 + 제품 + 버전/사건어)로 대조한다. URL이 달라도 같은 사건이면 drop. 이 비교는 정규식이 아니라 모델이 한다.
 
-### 4. Score
+X에서는 여러 팔로잉 계정이 리포스트한 글이 원글 한 건으로 묶인다.
 
-Codex가 `profile.md`(큐레이션 프로필)를 읽고 항목별 합성 점수 계산. 현재도 **6-axis score**를 쓰지만, 2026-05-11 이후 주변 gate가 더 엄격해졌다:
+### 5. 본문 읽기
 
-```
-score = 0.25·signal + 0.25·affinity + 0.20·recency + 0.20·novelty + 0.05·velocity + 0.05·freshness
-```
+Pre-rank 상위 60개의 원문을 `trafilatura`로 받아 발췌한다. 항목별 try/except — 실패하면 `body_excerpt=""`로 두고 계속한다. upstream 요약이 DOM 추출보다 정확한 채널(논문 초록, 모델 카드 등)은 우회한다. 60개는 뒤의 검증에서 토픽이 탈락했을 때 교체 후보에도 본문 context가 있도록 둔 여유분이다.
 
-요소 정의:
-- **signal** — `source_weight × normalized(source_score)`. 점수 없는 소스는 weight만 사용 (0.6 base).
-- **affinity** — title + body excerpt와 `profile.md`의 Priorities / AI Keywords / Boost의 의미적 매치도.
-- **recency** — 시간 단위 점감: ≤3h → 100, ≤6h → 85, ≤12h → 65, ≤24h → 40, >24h → 15. resurfacing feed는 큐레이션 피드면 `signal_at`, trending feed면 artifact age 기준.
-- **novelty** — "이게 진짜 처음 발신되는 신호인가?"의 척도. 트렌딩 piggyback과 1차 발신을 구분한다.
-  - 1차 발신처(lab 블로그 / release.atom / 논문 / firehose) → 100
-  - 큐레이터·집계 채널 → 65
-  - 트렌딩(이미 존재하던 artifact의 재부각) → `created_at` 기준 점감 (≤7d 80 / ≤30d 50 / ≤90d 25 / >90d 0)
-- **velocity** — HN/HF 점수 증가율 정규화 (없으면 0.5 base).
-- **freshness** — 기본값 100; 최근 14일 URL/title/entity overlap이 있으면 final selection 전에 drop 의도.
+### 6. 후보 추리기 (shortlist)
 
-**Hard cutoff** (점수 무관 즉시 제외): `profile.md` `Mute` 매치 · `published_at > 24h` (resurfacing feed는 `signal_at > 24h`) · 최근 14일 브리프에 동일 URL/title/entity 등장 · non-dev 정치/라이프스타일/비-IT 산업 drift topic relevance gate. 넓은 evergreen 예외는 폐지됐고, 슬롯 최소 topic 수를 못 채울 때 Tier-S 1차 발신만 ≤72h까지 제한적으로 완화한다.
+결정형 룰로 정원의 **3배수** pool을 만든다: morning AI 18 / Dev 12, 그 외 슬롯 AI 12 / Dev 9.
 
-### 5. Write
+- **섹션 분류** — 채널 목록이 정한 섹션 → `auto` 채널은 어휘 사전으로 글마다 판정.
+- **1차 발신 강제** — AI 쪽 1차 발신 후보 1건, Dev 쪽 1차 발신 후보 1건, 주요(major/minor) 릴리스 1건을 must-keep으로 보호한다. 점수 높은 집계 채널에 밀려나지 않게.
+- **X 증폭 강제** — 팔로잉 계정 3곳 이상이 리포스트한 게시물 1건을 후보로 올린다. 리포스트는 "많이 퍼졌다"는 근거이지 사실의 근거가 아니므로, 토픽이 되려면 [작성자 등급 규칙](#x--팔로잉-타임라인)을 그대로 통과해야 한다.
+- **구조적 cap** — 집계·레이더 채널, YouTube·Bluesky·팟캐스트, 트렌딩 피드, 같은 채널 반복(≤ 6)을 브리프 작성 전에 코드 단계에서 제한한다.
 
-3배수 pool에서 슬롯별 최종셋을 고른다:
-- morning: 최대 AI 6 + general 4
-- afternoon, evening, night: 최대 AI 4 + general 3
-- 모든 슬롯: 통과 후보가 있으면 최소 3 topic floor 유지; quota를 채우려고 묵은 항목으로 padding하지 않음
+### 7. 선별 · 작성
 
-작성 직전 Step 8.5에서 **환각/source 검증 루프**가 돈다. 소속·저자, 약자 풀이, 수치, 모델/repo 식별자, 직접 인용 같은 load-bearing claim은 가능하면 원문 URL과 대조한다. 실패한 claim은 Codex가 제거/완화하거나, 핵심 사실이면 item을 drop하고 shortlist에서 대체 후보를 승격한다.
+세션이 `profile.md`(큐레이션 프로필)를 읽고 후보마다 [6축 점수](#점수화-공식)를 매긴 뒤, 의미적 룰을 위에서 아래로 적용해 정원 안의 최종셋을 고른다.
 
-각 topic은 Telegram card + 웹 상세 구조다: `## [AI]` / `## [General]` / 선택적 `## [Watch]` heading, push 메시지용 `▸` bullet 3-4개, `<!-- DETAIL -->` 아래 웹 전용 확장 해설 3-4문단, 마지막 `(출처: {source_id} — {bare_url} — {time})`. `<!-- TG-SPLIT -->` marker로 topic마다 Telegram 메시지가 분리된다. footer에는 diagnostics와 웹 score meter용 `<!-- TC-SCORES {...} -->`가 남는다.
+- Mute·구간 밖·14일 중복 같은 hard cutoff
+- 보도(매체) 항목은 같은 사건의 1차 발신이 풀에 있으면 그쪽을 출처로 쓴다 ("context only")
+- `[Dev]`는 AI가 아닌 개발 분야의 1차 발신이다 — 언어·런타임 릴리스, devtool·프레임워크, infra·백엔드, 하드웨어, 개발자에게 직접 영향을 주는 빅테크 정책·보안 사고, 반도체. AI 모델·연구 발표는 `[AI]` 몫이다
+- 패치 릴리스·pre-release는 보안 수정이거나 breaking change가 아니면 단독 토픽이 아니다
+- 생성 7일이 넘은 트렌딩 항목은 더 신선한 1차 발신이 남아 있는 한 자리를 차지하지 못한다
+- 순위·집계에서 온 항목은 URL slug와 본문 첫 문단으로 원문 발행 시점을 다시 확인한다. 30일 이상 차이가 나면 "재부각"으로 쓰고, 1년 넘은 글이면 뺀다
 
-### 6. Deliver
+토픽은 Telegram card + 웹 상세 구조로 쓴다: `## [AI]` 또는 `## [Dev]` heading, `▸ 라벨: 한 문장` 불릿 3-4개, `<!-- DETAIL -->` 아래 웹 전용 해설 3-4문단, 마지막에 출처 줄 하나.
 
-`md_to_telegram_html`은 placeholder→escape→restore 패턴 (허용 태그: `b`, `i`, `code`, `a`, `blockquote`). markdown heading → bold 줄, bullet → `• ` 접두. `split_brief_into_messages`가 먼저 `<!-- TG-SPLIT -->`을 존중하고, 너무 긴 segment만 ≤ 3800자로 추가 split한다.
+### 8–9. 검증 · 발행 관문
 
-Topic segment에서는 Telegram card가 bullet만 유지하고 `(출처: ...)` 줄을 `자세히`(taewoopark.com/trendchaser deep-link) + `원문`(수집된 source URL) 2개 링크로 바꾼다. `<!-- DETAIL -->` 확장 해설과 footer는 brief 파일 / 웹 archive에는 남고 Telegram outbound에서는 제거된다.
+[틀리지 않게 하는 장치](#틀리지-않게-하는-장치)에서 따로 설명한다.
 
-선택적 Notion archive: `notion_blocks.markdown_to_notion_blocks`로 `heading_1..3`, `bulleted_list_item`, `numbered_list_item`, `quote`, `paragraph` (1900자 split) + inline `link/bold/italic/code` rich_text로 변환. Page property: Title, Date, Slot, Sources (multi_select).
+### 10–13. 발행
 
-KakaoTalk relay는 Telegram의 downstream. 브리프는 동시에 `claude/brief-stream`에 Obsidian note, graph cluster, typed relation, `briefs.json`과 함께 publish된다. 마지막에 `verify_main_brief.py`가 canonical brief와 Obsidian export가 원격 브랜치에 실제 도착했는지 확인한다.
+1. **웹** — 브리프·수집 기록·검증 장부·다시 만든 `briefs.json`을 `claude/brief-stream` tip 위에 1 commit으로 fast-forward push. 웹사이트가 이 파일을 읽으므로 이 시점에 [taewoopark.com/trendchaser](https://taewoopark.com/trendchaser)에 반영된다. 동시 push로 tip이 움직이면 re-fetch 후 재시도(최대 3회).
+2. **기록** — 선정 항목을 `state/seen.json`에, 이번 회차의 수집 시작 시각을 `state/last_run.json`에 써서 `main`에 push. 이것이 다음 브리프의 구간 시작점이 된다. 웹 반영이 실패했으면 이 단계를 건너뛴다 — 발행되지 않은 브리프가 다음 구간의 시작점이 되면 안 된다.
+3. **Telegram** — `<!-- TG-SPLIT -->` marker마다 메시지 하나. 토픽 card는 불릿만 남기고 출처 줄을 `자세히`(웹 deep-link) + `원문`(수집된 source URL) 링크 두 개로 바꾼다. `<!-- DETAIL -->` 해설과 diagnostics footer는 웹에만 남는다. KakaoTalk 오픈채팅은 Telegram의 downstream이다.
+4. **볼트** — Telegram이 나간 뒤에 Obsidian 노트, typed relation, graph cluster를 다시 만들어 `claude/brief-stream`에 올린다. 볼트 작업이 소식 전달을 늦추지 않게 순서를 뒤로 뺐다. 마지막에 브리프와 Obsidian export가 원격 브랜치에 실제로 도착했는지 확인하고, 누락이면 Telegram으로 알린다.
+
+### 14. 채널 점검
+
+브리프가 다 나간 뒤에 한다. [채널이 죽었을 때 — 자가 복구](#채널이-죽었을-때--자가-복구) 참조.
+
+---
+
+## 틀리지 않게 하는 장치
+
+모델이 쓴 문장을 그대로 내보내지 않는다. 브리프는 두 개의 관문을 지나야 나간다.
+
+**검증 (`verify_brief`)** — 토픽마다 실제로 확인하고 결과를 회차별 검증 장부에 남긴다.
+
+| 확인 | 방법 |
+|---|---|
+| 출처 | 인용한 주소가 **이번 회차에 수집된 항목**인가. 수집되지 않은 주소는 쓸 수 없다 |
+| 시각 | 출처 줄의 시각을 수집 기록의 뜬 시각으로 **도구가 덮어쓴다**. 그 시각이 구간 안인가 |
+| 링크 | 주소를 실제로 열어 응답을 확인한다 (죽은 링크는 탈락) |
+| 근거 | 원문 또는 수집된 발췌를 실제로 읽었는가 |
+| 수치 | 불릿·해설의 숫자가 원문에 있는가. `15억` ↔ `1.5 billion` 같은 표기 차이는 값으로 비교한다 |
+
+코드 대조에 앞서 모델이 먼저 원문을 읽는다. 소속·저자, 약자 풀이, 수치, 모델/repo 식별자, 직접 인용 같은 load-bearing claim을 원문 URL과 대조하고, 실패한 claim은 지우거나 완화한다. 핵심 사실이 무너지면 토픽을 빼고 후보 pool에서 대체 후보를 올린다.
+
+**발행 관문 (`postcheck`)** — 네트워크 없이 장부와 브리프를 대조한다. 문장에서 나이를 읽지 않는다. 하나라도 걸리면 발행하지 않는다.
+
+| 종료 코드 | 뜻 |
+|---:|---|
+| 0 | 통과 |
+| 2 | 구간 밖 항목 |
+| 3 | 형식 위반 (출처 줄·불릿) |
+| 4 | 검증 장부가 없거나, 검증 후 브리프가 바뀜 |
+| 5 | 토픽이 3개 미만 |
+| 6 | 수집되지 않은 주소 인용 |
+| 7 | 출처 줄 시각이 수집 기록과 다름 |
+| 8 | 죽은 링크, 또는 읽은 근거 없음 |
+| 9 | 원문에 없는 수치 |
+| 10 | `[AI]`·`[Dev]`가 아닌 섹션 |
+
+걸린 토픽은 세션이 고치거나 뺀 뒤 다시 검증한다(최대 3회). 3회 뒤에도 남으면 그 토픽만 제외하고 footer에 사유를 남긴다.
 
 ---
 
 ## 소스 카탈로그
 
-PRISMA-Codex 확장(2026-07-07) 기준 `sources.yaml`에는 **설정 소스 116개**, **enabled 설정 entry 101개**, 그리고 private X follow-list를 계정별로 센 **실효 enabled 채널 184개**가 있다. 기존 Claude Routine 표면은 GitHub Actions + Codex auth로 이전했다. X/watch proxy는 별도 계층에 남겨 토큰, 계정 inventory, follow-list 내용은 이 공개 리포트에 노출하지 않는다. 비활성 경로는 설정에 남아 있지만 집계에서 제외한다: 사망한 피드, Gmail newsletter, 불안정한 YouTube RSS, 저신호 X search, 실험용 handle.
+2026-12 개정으로 소스 정의가 바뀌었다. 이전에는 소스마다 수집 코드와 설정 entry가 있었고(2026-07 기준 실효 184채널), 지금은 **채널 한 줄이 곧 설정**이다. 수집 대상은 1,488개 채널 + 전용 수집기 + X 팔로잉 타임라인 164계정이다.
 
-| 카테고리 | 채널 수 | 성격 |
+### 채널 목록
+
+채널 목록 **1,488개** (등록 1,489 · 꺼짐 1) · 호스트 807곳.
+
+| 묶음 | 채널 | 역할 | 기본 섹션 | 가중치 | 예 |
+|---|---:|---|---|---:|---|
+| AI 랩·모델 | 241 | 발신 | ai | 1.5 | 랩 뉴스룸·엔지니어링 블로그, 모델 changelog·release notes, 상태 페이지 |
+| 개발 도구·에이전트·릴리스 | 454 | 발신 | dev | 1.2 | 에디터·코딩 에이전트 changelog, SDK·프레임워크 릴리스, 플랫폼 블로그 |
+| 개발 코어(언어·런타임·클라우드·DB) | 138 | 발신 | dev | 1.1 | Rust·Go·TypeScript·Python·Node, React·Next.js, 클라우드·DB |
+| 보안 | 40 | 보도·해설 | dev | 1.0 | 보안 전문지, CISA KEV, 벤더 보안 블로그 |
+| 매체 | 79 | 보도·해설 | auto | 1.0 | 기술 매체의 AI·개발 섹션 |
+| 중국 매체 | 19 | 보도·해설 | ai | 1.0 | 중국 기술 매체, 중국 AI 뉴스레터 |
+| 뉴스레터·큐레이터 | 79 | 보도·해설 | auto | 1.1 | 언어·분야별 주간지, AI 뉴스레터 |
+| 전문가 블로그 | 66 | 보도·해설 | auto | 1.2 | 연구자·엔지니어 개인 블로그 |
+| 평가·정책·안전 | 45 | 보도·해설 | ai | 1.2 | 평가 기관, 벤치마크 changelog, 정책 연구소, alignment 포럼 |
+| 연구 | 22 | 레이더 | ai | 1.0 | arXiv 분야 피드, 논문 큐레이션, 연구실 블로그 |
+| 레이더(커뮤니티·트렌딩·카탈로그) | 34 | 레이더 | auto | 1.0 | GitHub trending, HN front, Lobsters, HF trending |
+| 한국 | 120 | 보도·해설 | auto | 1.0 | 한국 기술 매체, 기업 기술 블로그, 커뮤니티 |
+| 로보틱스 | 10 | 발신 | ai | 1.1 | 로봇 기업 뉴스룸, 로보틱스 전문지 |
+| YouTube | 83 | 보도·해설 | auto | 0.9 | 랩·플랫폼·컨퍼런스 채널 |
+| Bluesky | 46 | 보도·해설 | auto | 0.8 | 연구자·기자·매체 계정 |
+| 팟캐스트 | 12 | 보도·해설 | auto | 0.7 | AI·개발 팟캐스트 |
+
+| 경로 종류 | 채널 |
+|---|---:|
+| 웹 피드·페이지 | 932 |
+| PyPI 릴리스 피드 | 131 |
+| GitHub 릴리스 | 109 |
+| Hugging Face API | 100 |
+| YouTube 채널 | 83 |
+| npm 레지스트리 | 63 |
+| Bluesky 계정 | 46 |
+| 상태 페이지 | 15 |
+| Open VSX | 8 |
+| Go 모듈 프록시 | 1 |
+
+섹션: AI 337 · Dev 648 · 글마다 판정(auto) 503 — 범위: core 1,373 · general 115 — 발행이 드문 채널 40.
+
+표 읽는 법:
+
+- **역할** — *발신*: 당사자가 직접 내는 소식(랩 블로그, 릴리스 노트). *보도·해설*: 매체·뉴스레터·전문가. *레이더*: 순위·집계·카탈로그 — 처음 수집한 시각으로 판정하고, 단독 근거로 쓰지 않는다.
+- **기본 섹션** — `auto`는 글마다 AI/Dev를 판정한다.
+- **가중치** — 묶음이 정한다. YouTube·Bluesky·팟캐스트는 한 슬롯에 합쳐서 1개까지.
+- **범위** — `general` 채널(종합 매체 등)은 AI·개발 어휘가 있는 글만 통과시킨다.
+
+채널별 주소 목록은 비공개 구현 레포에 있다. 본 리포트는 묶음과 개수만 공개한다.
+
+### 전용 수집기
+
+| ID | 가중치 | 역할 |
 |---|---:|---|
-| RSS / Atom firehose | **43** | 1차 블로그, release atom, 큐레이터, 한국 dev blog, longform, aggregator |
-| X via Vercel proxy | **95 effective** | private follow-list 84계정 + 직접 설정한 공식/고신호 handle 11개; 계정 inventory는 비공개 |
-| Vercel watch | **17** | docs, leaderboard, 학회 페이지, RSS/API 없는 OpenReview venue page |
-| 학술 API + 학회/proceedings | **13** | arXiv, Semantic Scholar, OpenAlex, Papers With Code, ICML/NeurIPS/ICLR/MLSys schedule, ACL/CVPR proceedings |
-| Hugging Face native surface | **4** | HF Papers, HF Models new/trending, HF community posts |
-| GitHub discovery | **3** | GitHub Trending + AI repo recent-push search |
-| Hacker News | **3** | top, breaking, AI keyword search |
-| 소셜/커뮤니티 smoke | **5** | Bluesky, Mastodon, Reddit MachineLearning, Reddit LocalLLaMA |
-| Sitemap | **1** | Anthropic news sitemap |
-| **실효 enabled 합계** | **184** | private X follow-list를 계정별로 세되 계정명은 공개하지 않음 |
+| `hf_papers` | 1.7 | Hugging Face Daily Papers — 논문 큐레이션. 처음 수집한 시각으로 판정 |
+| `anthropic_news` | 1.6 | anthropic.com/news 사이트맵 |
+| `hf_models_new` | 1.5 | 주요 랩 org가 새로 올린 모델 (foundation lab whitelist) |
+| `hn_breaking` | 1.4 | Hacker News 시간순 firehose — 초기 모멘텀 |
+| `hn_ai_filter` | 1.3 | Hacker News AI/dev 키워드 검색 |
+| `hn_top` | 1.2 | Hacker News 누적 점수 상위 |
+| `hf_posts` | 1.2 | Hugging Face 커뮤니티 포스트 |
+| `bluesky_keyword_ai` | 1.1 | Bluesky AI 키워드 검색 |
+| `hf_models_trending` | 0.9 | Hugging Face 트렌딩 모델 — 모델 생성일로 신선도 제어 |
+| `mastodon_hashtag_*` | 0.7–0.9 | Mastodon 해시태그 (2개 인스턴스) |
+| `x_my_following` | 1.5 | X 팔로잉 타임라인 — 아래 |
 
-Weight와 파라미터:
+`hn_top`은 누적 점수(이미 화제), `hn_breaking`은 초기 모멘텀(곧 화제). 두 채널이 시간 축에서 직교한다. 여기에 X의 계정별 예비 경로 5개를 더해 전용 수집기는 17개다.
 
-### PRISMA-Codex 확장
+### X — 팔로잉 타임라인
 
-2026-07-07 패치는 collector를 소수의 고확신 피드 중심에서 더 넓은 AI trend radar로 바꿨다. 다만 선정 gate는 더 보수적으로 유지한다: 약한 소스는 후보 발견에는 쓰지만, 최종 승격은 recency, 원본 URL 무결성, 직접 권위 또는 교차 소스 확인을 통과해야 한다.
+X는 채널 목록과 별개다. 전용 X 계정의 **팔로잉 타임라인**(현재 164계정)을 별도의 자체 호스팅 relay가 직전 브리프 시각까지 거슬러 읽어 온다. 이전에는 follow-list를 계정별로 fan-out해 하나씩 조회하고, 그 캐시를 미리 데워 두는 warmer가 필요했다. 지금은 타임라인 한 줄기를 읽는다.
 
-| 레이어 | 새로 강조된 소스 | Weight 범위 | 역할 |
-|---|---|---:|---|
-| Tier S 공식 / 학회 | `icml_2026_schedule`, `neurips_2026_schedule`, `iclr_2026_schedule`, `mlsys_2026_schedule`, 공식 모델 docs watch | 1.35-1.75 | schedule, keynote, paper list, 모델 문서 변경이 2차 요약으로 번지기 전 포착 |
-| 학술 index | `semantic_scholar_latest_ai`, `openalex_latest_ai`, `paperswithcode_ai`, focused arXiv query | 1.05-1.15 | 특정 DB 하나를 진실로 믿지 않고 넓게 수집 |
-| 구현/adoption smoke | `github_search_ai_repos`, GitHub Trending, HF Models/Posts | 0.9-1.4 | repo, weights, eval harness, demo가 움직이는 순간 포착 |
-| 커뮤니티 early smoke | `reddit_machinelearning_new`, `reddit_localllama_new`, Bluesky, Mastodon, HN search | 0.6-1.3 | 발견용. 단독 권위는 낮게 두고 교차 확인 없으면 승격 억제 |
-| Opaque-page watch | LMArena, Artificial Analysis, OpenRouter, COLM/CoRL/RSS/UAI/OpenReview page | 1.0-1.35 | RSS/API가 없는 고가치 페이지 변경 감시 |
+- **팔로우 목록이 곧 수집 대상이다.** 채널 회전은 코드 수정 없이 follow만 바꾸면 된다.
+- **리포스트는 원글로 귀속된다.** 여러 팔로잉 계정이 리포스트한 글은 원글 한 건으로 묶이고, 누가 퍼뜨렸는지는 증폭 신호로 남는다. 스레드는 한 건으로 합친다.
+- **작성자 등급이 출처 자격을 정한다.** 계정마다 등급이 있다 — 공식 계정 76 · 당사자 15 · 기자 13 · 그 밖의 목소리(연구자·해설자) 60.
+  - 공식 계정·당사자가 **자기 조직·제품의 일**을 쓴 게시물은 1차 발신이다. X에만 올라온 발표도 정식 토픽이 된다. 불릿에는 게시물에 적힌 사실만 쓴다.
+  - 기자·해설자의 주장·전언·루머는 같은 회차 pool에 교차 근거(1차 발신, 또는 독립된 출처 2곳)가 있을 때만 토픽이 되고, 그때 출처는 1차 발신 쪽이다.
+  - 게시물이 블로그·논문·repo를 가리키면 그 글이 원문이다. X 게시물은 본문에서 "@handle이 X에서 알렸다"로만 언급한다.
+- **커버리지를 숫자로 남긴다.** 브리프 footer의 `x_coverage=61/164 · newest=… · path=timeline`은 이번 회차에 새 글이 확인된 계정 수, 가장 최근 글 시각, relay가 답한 경로다.
+- **실패는 숨기지 않는다.** 타임라인 읽기가 실패하면 계정별 예비 경로로 일부만 받고, 브리프에 `⚠ 이번 회차에 받지 못한 경로: X 팔로잉 (일부만 — 타임라인 실패)` 한 줄이 붙어 Telegram으로 함께 간다.
 
-### 학술 / 연구 확장
+정식 X API는 쓰지 않는다. relay는 raw 텍스트만 돌려주고, 공개 문서에는 토큰·계정 inventory·follow-list 내용을 싣지 않는다.
 
-| ID | Type | Weight | 역할 |
-|---|---|---:|---|
-| `arxiv_llm_agents` | arXiv API | 1.15 | LLM/agent focused query. raw all-AI arXiv보다 좁아 가중치 높음 |
-| `arxiv_multimodal_video` | arXiv API | 1.10 | multimodal, VLM, video generation |
-| `arxiv_robotics_embodied` | arXiv API | 1.10 | robotics, embodied agent, action model |
-| `semantic_scholar_latest_ai` | Semantic Scholar | 1.05 | arXiv 교차 확인 + metadata 보강 |
-| `openalex_latest_ai` | OpenAlex | 1.05 | 독립 학술 index. Semantic Scholar와 같은 레이어 |
-| `paperswithcode_ai` | Papers With Code | 1.15 | 논문 + 구현/adoption 신호. 일반 학술 index보다 위, 공식/학회 Tier S보다 아래 |
-| `icml_2026_schedule` | Conference schedule | 1.75 | ICML 기간 최상위 학술 이벤트 stream |
-| `neurips_2026_schedule` | Conference schedule | 1.70 | 최상위 ML conference schedule/program 변경 |
-| `iclr_2026_schedule` | Conference schedule | 1.65 | representation learning conference surface |
-| `mlsys_2026_schedule` | Conference schedule | 1.55 | systems-for-ML schedule surface |
-| `acl_2026_proceedings` | Proceedings page | 1.20 | NLP proceedings discovery |
-| `cvpr_2026_proceedings` | Proceedings page | 1.10 | Vision proceedings discovery |
+---
 
-### Watch / Opaque Page
+## 채널이 죽었을 때 — 자가 복구
 
-| ID | Weight | 감시 대상 |
-|---|---:|---|
-| `watch_openai_models_docs` | 1.35 | OpenAI model docs diff |
-| `watch_anthropic_models_docs` | 1.35 | Anthropic model docs diff |
-| `watch_gemini_release_notes` | 1.25 | Gemini release notes |
-| `watch_lmarena_leaderboard` | 1.25 | LMArena leaderboard movement |
-| `watch_artificial_analysis_models` | 1.15 | Artificial Analysis model page |
-| `watch_openrouter_models` | 1.00 | OpenRouter model catalog |
-| `watch_colm_schedule` | 1.35 | COLM schedule |
-| `watch_corl_home` | 1.20 | CoRL home/program surface |
-| `watch_rss_accepted_papers` | 1.25 | RSS accepted papers page |
-| `watch_uai_important_dates` | 1.10 | UAI important dates |
-| `watch_openreview_colm_2026` / `watch_openreview_corl_2026` / `watch_openreview_rss_2026` / `watch_openreview_uai_2026` | 1.05 | OpenReview API가 불안정할 때 HTML venue page fallback |
+채널은 죽는다. 주소가 바뀌고, 피드가 없어지고, 로그인 벽이 생긴다. 1,488개를 사람이 지켜볼 수는 없으므로 예약 세션이 **브리프를 웹과 Telegram으로 내보낸 뒤에** 채널을 점검한다 — 점검에서 무슨 일이 생겨도 이미 나간 브리프에는 영향이 없다.
 
-### AI Trend Primary
+1. **판정.** 회차마다 채널별 결과를 건강 장부에 쌓는다. 연속으로 `dead` 3회 · `error` 4회 · `empty` 6회 · `blocked` 6회를 넘긴 채널만 대상이다. 한두 번의 실패는 무시한다.
+2. **같은 사이트 안에서 복구** (코드). 주소 변형 → 페이지가 알리는 피드 → 사이트맵·페이지 안의 목록 경로(`/news`, `/blog`, `/changelog` …) → 레지스트리 대체 경로. 확실한 결과만 자동 반영한다.
+3. **동등한 채널로 교체** (세션). 같은 발신자의 다른 공식 경로를 찾아, 실행 환경에서 실제로 읽히는지 확인한 뒤 바꾼다. 제3자 요약·미러는 쓰지 않는다.
+4. **끄기** (최후). 7일 넘게 죽어 있고 대체 경로도 없을 때만.
 
-| ID | Type | Weight | Parameters |
-|---|---|---|---|
-| `hf_papers` | HuggingFace Daily Papers | **1.7** | 2일 lookback, min_upvotes=15 |
-| `hf_models_new` | HuggingFace Models (firehose) | **1.5** | foundation lab author filter, `createdAt desc`, author당 5개, 7일 윈도우. min_likes/downloads=0. |
-| `github_trending_python` | GitHub Trending | 1.4 | language=python, since=daily, top 25, min_stars_today=30; evening/night 1.3x slot multiplier |
-| `github_trending_overall` | GitHub Trending | 1.3 | 전체 언어, since=daily, top 15, min_stars_today=100; evening/night 1.3x slot multiplier |
-| `github_search_ai_repos` | GitHub Search | 1.1 | recent-push AI repo query. Trending보다 낮고, 저권위 social smoke보다 높음 |
-| `hf_models_trending` | HuggingFace Models | 0.9 | 누적 인기 신호; old-model freshness는 detail fetch + novelty cap으로 제어 |
+바뀐 내용은 사유와 함께 변경 기록에 남고, `main`에 commit되어 다음 회차부터 적용된다. 한 세션에서 바꾸는 채널은 최대 3개다. 교체된 채널은 기준선부터 다시 잡히므로 옛 글이 새 소식으로 올라오지 않는다.
 
-**Foundation lab whitelist**: Western / Chinese / Korean lab org를 `hf_models_new`에서 hard filter로 쓰고, `hf_models_trending`에서는 authority-listed lab에 더 낮은 임계를 적용한다.
-
-### AI Lab Direct
-
-| ID | Type | Weight | Feed |
-|---|---|---|---|
-| `anthropic_news` | Sitemap | **1.6** | anthropic.com/news sitemap; morning 1.3x slot multiplier |
-| `openai_blog` | RSS | 1.5 | openai.com/blog/rss.xml |
-| `googleai_blog` | RSS | 1.3 | blog.google/technology/ai/rss/ |
-| `deepmind_blog` | RSS | 1.3 | deepmind.google/blog/rss.xml |
-| `huggingface_blog` | RSS | 1.3 | huggingface.co/blog/feed.xml |
-| `watch_qwen_blog` | Vercel watch | 1.0 | qwen-blog changedetection 대체; afternoon 1.3x slot multiplier |
-| `watch_upstage_blog` | Vercel watch | 1.0 | Upstage blog 변경 probe |
-| `watch_lg_research` | Vercel watch | 1.0 | LG AI Research 변경 probe |
-| ~~`meta_ai`~~ | RSS | — | **2026-05-11 비활성.** `ai.meta.com/blog/rss/`는 모든 후보 경로(`/feed.xml`, `?feed=rss2`)에서 404 반환 — Meta가 피드를 내림. 아래 `meta_llama_stack_releases`로 대체. |
-| ~~`mistral`~~ | RSS | — | **2026-05-11 비활성.** `mistral.ai/news/feed.xml`이 404 반환 — Mistral가 피드를 내림. 아래 `mistral_client_python_releases` / `mistral_common_releases`로 대체. |
-
-### Curators & AI Newsletters
-
-| ID | Type | Weight | Feed |
-|---|---|---|---|
-| `simonwillison` | RSS | 1.4 | simonwillison.net/atom/everything/ |
-| `import_ai` | RSS | 1.4 | importai.substack.com/feed — Jack Clark 주간 digest |
-| `latent_space` | RSS | 1.3 | latent.space/feed |
-| `interconnects` | RSS | 1.3 | interconnects.ai/feed |
-| `smol_ai` | RSS | 1.2 | buttondown.email/ainews/rss |
-
-### Open Source Releases (Atom firehose)
-
-GitHub `releases.atom`은 푸시 직후 갱신되는 사실상 실시간 피드 — release 이벤트가 1차 발신되는 가장 빠른 자리. 주요 AI dev-tool release는 shortlist에서 두 번째 must-keep 층으로 보호되어, 점수 높은 lab blog에 밀려나지 않게 했다.
-
-| ID | Type | Weight | Feed |
-|---|---|---|---|
-| `claude_code_releases` | Atom | **1.7** | anthropics/claude-code |
-| `openai_codex_releases` | Atom | **1.7** | openai/codex |
-| `aider_releases` | Atom | 1.6 | Aider-AI/aider |
-| `continue_releases` | Atom | 1.5 | continuedev/continue |
-| `anthropic_sdk_releases` | Atom | 1.5 | anthropics/anthropic-sdk-python |
-| `mcp_releases` | Atom | 1.5 | modelcontextprotocol/specification |
-| `mcp_python_sdk_releases` | Atom | 1.6 | modelcontextprotocol/python-sdk |
-| `mcp_typescript_sdk_releases` | Atom | 1.6 | modelcontextprotocol/typescript-sdk |
-| `openai_python_releases` | Atom | 1.6 | openai/openai-python |
-| `openai_agents_releases` | Atom | 1.6 | openai/openai-agents-python |
-| `openai_swarm_releases` | Atom | 1.5 | openai/swarm |
-| `transformers_releases` | Atom | 1.6 | huggingface/transformers |
-| `accelerate_releases` | Atom | 1.5 | huggingface/accelerate |
-| `diffusers_releases` | Atom | 1.5 | huggingface/diffusers |
-| `peft_releases` | Atom | 1.5 | huggingface/peft |
-| `vllm_releases` | Atom | 1.6 | vllm-project/vllm |
-| `ollama_releases` | Atom | 1.6 | ollama/ollama |
-| `llamacpp_releases` | Atom | 1.6 | ggml-org/llama.cpp |
-| `langchain_releases` | Atom | 1.5 | langchain-ai/langchain |
-| `autogen_releases` | Atom | 1.5 | microsoft/autogen |
-| `meta_llama_stack_releases` | Atom | **1.5** | meta-llama/llama-stack — 2026-05-11 신설, 사망한 `meta_ai` RSS 대체 |
-| `mistral_client_python_releases` | Atom | **1.5** | mistralai/client-python — 2026-05-11 신설, 사망한 `mistral` RSS 대체 |
-| `mistral_common_releases` | Atom | **1.4** | mistralai/mistral-common — 2026-05-11 신설, 사망한 `mistral` RSS 대체 |
-
-### 한국 AI 생태계
-
-| ID | Type | Weight | Feed |
-|---|---|---|---|
-| ~~`upstage_blog`~~ | RSS | — | RSS probe 404 이후 비활성; `watch_upstage_blog`와 HF org 신호로 보완 |
-| ~~`lg_ai_research`~~ | RSS | — | RSS probe 404 이후 비활성; `watch_lg_research`와 HF org 신호로 보완 |
-| `naver_d2` | Atom | 1.0 | d2.naver.com/d2.atom — CLOVA / HyperCLOVA; afternoon 1.3x |
-| `kakao_tech` | RSS | 1.0 | tech.kakao.com/feed/ — Kakao Brain |
-
-### Raw Scholarly Databases
-
-| ID | Type | Weight | Parameters |
-|---|---|---|---|
-| `arxiv_ai` | arXiv API | 0.8 | categories=cs.AI/cs.LG/cs.CL/stat.ML, max_results=20, sort=submittedDate desc, rate_limit=3.0s |
-| `arxiv_llm_agents` | arXiv API | 1.15 | focused LLM / agent query, 48h lookback |
-| `arxiv_multimodal_video` | arXiv API | 1.1 | multimodal, VLM, video, generation query |
-| `arxiv_robotics_embodied` | arXiv API | 1.1 | robotics / embodied agent query |
-| `semantic_scholar_latest_ai` | Semantic Scholar | 1.05 | 최신 AI paper index, optional API key |
-| `openalex_latest_ai` | OpenAlex | 1.05 | 독립 학술 index, optional email/API key |
-| `paperswithcode_ai` | Papers With Code | 1.15 | 구현이 붙은 paper discovery |
-
-### Aggregators
-
-| ID | Type | Weight | Parameters |
-|---|---|---|---|
-| `hn_top` | Hacker News (Algolia, popularity) | 1.2 | tags=story, ai_min_points=120 / general_min_points=150, min_num_comments=20, lookback=30h |
-| `hn_breaking` | Hacker News (Algolia, by date) | **1.4** | `/api/v1/search_by_date` firehose, 6시간 lookback. AI 키워드 매치 시 75pt 임계로 초기 모멘텀 잡음. |
-| `techmeme` | RSS | 0.7 | techmeme.com/feed.xml (rumor·정치 누수로 1.0 → 0.7 강등). 2026-05-11: aggregator carve-out — feed pubDate 를 `published_at` 으로 노출하지 않아 2주 묵은 essay 가 "방금 공개" 로 오인되던 경로 차단. |
-| ~~`producthunt`~~ | RSS | — | **2026-05-11 비활성.** Aggregator pubDate ≠ 원문 발행시점 + 저신호 런칭 비율 높음. |
-
-`hn_top`은 누적 점수(이미 화제), `hn_breaking`은 4시간 안의 초기 모멘텀(곧 화제). 두 채널이 시간 축에서 직교한다.
-
-### Immediate Integration + Social
-
-| ID | Type | Weight | Parameters |
-|---|---|---|---|
-| `hn_ai_filter` | HN Search | 1.3 | AI/dev keyword search, 12h lookback, min_points=30 |
-| `lobsters_ai` | RSS | 1.2 | lobste.rs `ai,vibecoding`, 24h lookback |
-| `hf_posts` | HF posts | 1.2 | 24h lookback, min_comments=5 |
-| `devto_ai` / `devto_llm` / `devto_ml` | RSS | 0.5 | low-weight keyword feeds, 각 max 8 items |
-| `bluesky_keyword_ai` | Bluesky Search | 1.1 | AI keyword discovery, 12h lookback |
-| `reddit_machinelearning_new` | Reddit RSS | 0.6 | r/MachineLearning/new early smoke. keyword-filtered, 교차 확인 없으면 저권위 |
-| `reddit_localllama_new` | Reddit RSS | 0.6 | r/LocalLLaMA/new model/weights/quant smoke. cap + cross-confirm 의존 |
-| `mastodon_hashtag_aiml` / `mastodon_hashtag_fosstodon` | Mastodon | 0.9 / 0.7 | hashtag mode; favorite/reblog thresholds |
-
-### X 큐레이션 (제한적)
-
-X 표면은 **실효 95개 채널**이다: private `x_my_following` 84계정과 직접 설정한 공식 lab / 고신호 researcher handle 11개를 함께 본다. `sources.yaml`에는 `x_my_following`이 비공개로 fan-out되므로 enabled `vercel_x` 설정 entry가 12개로 보인다. 정식 X API는 사용하지 않으며, 별도 자체 호스팅 Vercel relay를 거쳐 raw 텍스트만 가져온다. 공개 로그에는 성공/실패 상태만 남기고 토큰, 계정 inventory, follow-list 내용은 노출하지 않는다. 핵심 표면은 `x_my_following`이며, cron warmer lag로 fresh post가 누락되지 않도록 24h lookback을 둔다. 채널 회전은 코드 수정 없이 follow만 바꾸면 된다.
-
-### Longform & Essays
-
-| ID | Type | Weight | Feed |
-|---|---|---|---|
-| `oneusefulthing` | RSS | 1.3 | oneusefulthing.org/feed — Ethan Mollick, 응용 AI 에세이 |
-| `pragmaticengineer` | RSS | 1.4 | newsletter.pragmaticengineer.com/feed — Gergely Orosz, 소프트웨어 엔지니어링 longform |
-| ~~`thebrowser`~~ | Gmail Newsletter | — | Gmail connector auth 설정 전까지 비활성 |
-| ~~`notboring`~~ | Gmail Newsletter | — | Gmail connector auth 설정 전까지 비활성 |
-
-### Meta-Source
-
-| ID | Type | Weight | Feed |
-|---|---|---|---|
-| `lesswrong` | RSS | 1.1 | lesswrong.com/feed.xml?karmaThreshold=60, max=15 |
-| `alignment_forum` | RSS | 1.0 | alignmentforum.org/feed.xml?karmaThreshold=20, max=10 |
-
-### YouTube
-
-| ID | Type | Weight | Channels |
-|---|---|---|---|
-| ~~`youtube_ai`~~ | YouTube RSS | — | 2026-07-07 health probe에서 RSS endpoint 404/500 불안정 확인 후 비활성. 채널 페이지는 향후 안정 경로가 생기면 재도입 가능 |
-
-**AI 분류 규칙** — `AI_SOURCES`에 들어간 source ID는 정의상 AI다: HF papers/models/posts, focused arXiv, Semantic Scholar, OpenAlex, Papers With Code, lab blog/watch, 주요 release atom, AI curator, alignment source, GitHub Trending/Search, HN AI search, Reddit AI community, conference/proceedings surface, 일부 한국 AI 신호. 그 외 source는 title + body excerpt가 `profile.md` AI Keywords와 강하게 매치될 때만 AI로 이동하고, 아니면 General dev-domain gate를 통과해야 한다.
+**전용 수집기는 고치지 않고 알린다.** X·Hacker News·Hugging Face·Bluesky 검색·Mastodon은 채널 목록의 한 줄이 아니라 코드이고, X는 계정 세션에 묶여 있어 예약 세션이 바꿀 수 없다. 대신 이런 경로가 실패하면 그 회차에 바로 건강 장부에 남고, 브리프의 수집 줄 아래에 `⚠ 이번 회차에 받지 못한 경로: …` 한 줄이 붙는다.
 
 ---
 
 ## 점수화 공식
 
-Codex가 점수화 단계에서 항목별로 계산. core score는 **6-axis composite**이다:
+세션이 선별 단계에서 항목별로 계산한다. core score는 **6-axis composite**이다:
 
 ```
-total = 0.25·signal       (source_weight × normalized source score)
+total = 0.25·signal       (채널 가중치 × normalized source score)
       + 0.25·affinity     (profile.md와의 의미 매치)
-      + 0.20·recency      (시간 단위 점감 step function)
+      + 0.20·recency      (뜬 시각 기준 step function)
       + 0.20·novelty      (1차 발신 vs 트렌딩 piggyback 구분)
       + 0.05·velocity     (정규화된 HN/HF velocity)
       + 0.05·freshness    (14일 브리프 중첩 페널티)
 ```
 
-Recency step function:
-
-Resurfacing feed에서는 `published_at`이 진짜 story 시각이 아닐 수 있다. 큐레이션/index 피드(`hf_papers`, `hn_top`, `techmeme`, `lobsters_ai`, `semantic_scholar_latest_ai`, `openalex_latest_ai`, `paperswithcode_ai`)는 가능하면 24h cutoff에 `signal_at`을 쓰고, trending/search feed(`github_trending_*`, `github_search_ai_repos`, `hf_models_trending`)는 recency 점수에 artifact age 또는 push 시각을 사용해 오래된 repo가 오늘 trending됐다는 이유만으로 신작처럼 보이지 않게 한다.
+**Recency** — `published_at`이 아니라 `surfaced_at` 기준이다. 순위·집계 채널의 `published_at`은 사이트 재제출 시각이거나 원문 발행일이라 신선도의 근거가 아니다.
 
 ```
-hours since publish    score
-        ≤ 3              100
-        ≤ 6               85
-        ≤ 12              65
-        ≤ 24              40
-        > 24              15
+hours since surfaced   score
+        ≤ 1              100
+        ≤ 3               90
+        ≤ 6               75
+        ≤ 12              60
+        그 이상 (긴 구간)   45
 ```
 
-Novelty mapping:
+트렌딩 artifact(트렌딩 모델·repo)는 우리가 본 시각이 아니라 **artifact 생성일**로 잰다: ≤24h 100 / ≤3d 75 / ≤7d 55 / ≤14d 35 / ≤30d 20 / >30d 10. 오래된 repo가 오늘 trending됐다는 이유만으로 신작처럼 보이지 않게 한다.
+
+**Novelty** — "이게 진짜 처음 발신되는 신호인가?"
 
 ```
 source class                          score
-1차 발신 (lab 블로그·release.atom·     100
-  hf_papers·conference schedule·
-  proceedings·hn_breaking·x_lab)
-공식 docs / leaderboard watch          85
-Papers With Code / 구현 index           65
-큐레이터 / aggregator                  65
-트렌딩 (artifact 재부각)               age 의존
+1차 발신 (역할 = 발신; 랩·도구·런타임·    100
+  로보틱스 채널, 사이트맵, 랩의 새 모델,
+  X 공식·당사자의 자기 발표)
+큐레이터·전문가, 집계 상위              65
+트렌딩 (artifact 재부각)               생성일 의존
   ≤7일                                  80
   ≤30일                                 50
   ≤90일                                 25
   >90일                                  0
-focused arXiv / scholarly index         60
-Reddit / 저권위 social smoke            35
+그 외                                   60
 ```
 
-이 axis는 "GitHub trending 1위지만 사실 2년 전 repo가 단발 hype를 받는 것"과 "방금 nvidia가 release를 푸시한 것"을 정량적으로 구분한다. 트렌딩 1.0× / 1차 발신 1.6× 효과.
+**Source tier** — 채널의 역할과 묶음으로 판정한다.
 
-**교차 소스 승격**: DOI/arXiv/OpenReview/GitHub/HF/model 식별자와 정규화 title fallback으로 `cross_confirm_key`를 만든다. 독립 entity 2곳 이상에서 같은 item을 보고하면 `cross_confirm_count`, `cross_confirm_sources` metadata와 ranking boost를 받는다. 단, 이것은 승격 신호일 뿐 우회권이 아니다: freshness, 원본 URL 무결성, 환각 검증은 그대로 적용된다.
+| Tier | 대상 | 취급 |
+|---|---|---|
+| S | 발신 채널(AI 랩·모델, 개발 도구, 개발 코어, 로보틱스), X 공식·당사자의 자기 발표 | 1차 발신. 그 자체로 출처 |
+| S+ | 전문가 블로그, 뉴스레터, X 기자·해설자 | 큐레이터 합성 신호 |
+| A | 논문 큐레이션, 트렌딩 모델, HN 상위, 연구, 평가·정책 | 채택 신호 |
+| B | 매체, 중국 매체 | context only — 1차 발신이 있으면 그쪽을 쓴다 |
+| C | 한국 | 도메인 매치 필수 |
+| D | YouTube, Bluesky, 팟캐스트 | 한 슬롯 최대 1개 |
+| 레이더 | 커뮤니티·트렌딩·카탈로그 | 단독 근거로 쓰지 않는다 |
 
-**구조적 cap** (shortlist 단계): 3배수 pool에서 aggregator, Tier-D, source repetition, trending/search feed를 제한한다. 트렌딩/search 소스(`github_trending_*`, `github_search_ai_repos`, `hf_models_trending`, Reddit, 약한 social search)는 final writing 전에 cap된다. final editorial review에서 7일 초과 stale-trending item은 더 신선한 후보가 남아 있는 한 primary slot을 차지하지 못한다.
+**교차 소스 boost** — 회차의 항목 전체를 entity(회사 × 제품/모델 × 버전 또는 사건어) 단위로 묶는다. 같은 entity가 Tier S/S+/A 채널에서 독립적으로 등장한 횟수가 2면 +25, 3 이상이면 +50. 승격 신호일 뿐 우회권이 아니다: 구간, 원본 URL 무결성, 검증 관문은 그대로 적용된다.
 
-선정 임계값: AI 60 미만, General 50 미만은 기본 drop. 슬롯 전체가 3 topic 미만이 될 때만 AI 55→50→45, Tier-S 1차 발신 ≤72h, Watch 승격, General 40까지 순서대로 완화한다. 그래도 3개가 안 되면 짧게 보내고 diagnostics에 이유를 남긴다.
+**Rumor penalty** — 제목이 `Sources:`, `Reportedly` 류로 시작하면 총점 ×0.7.
+
+**Hard cutoff** (점수 무관 즉시 제외): `profile.md` `Mute` 매치 · 구간 밖 · 최근 14일 브리프에 동일 URL/제목/entity 등장 · 릴리스 소음(패치·pre-release 단독) · 해소된 단발 장애 · topic relevance gate(일반 정치, 비-IT 산업 단독, 라이프스타일 등. 빅테크 규제·AI 정책·반도체 수출통제처럼 개발 생태계에 직접 영향을 주는 사건은 통과).
+
+**선정 임계값** — AI 60 미만, Dev 50 미만은 기본 drop. 슬롯 전체가 3 토픽 미만일 때만 순서대로 완화한다: AI 55 → 50 → 45, Dev 40 → 외부 검색으로 구간 안의 1차 발신 보강 → 구간 직전 24시간 이내의 1차 발신을 모자란 수만큼만(개수와 나이는 발행 관문이 강제). 그래도 3개가 안 되면 짧게 보내고 diagnostics에 이유를 남긴다.
 
 ---
 
@@ -482,22 +463,23 @@ Reddit / 저권위 social smoke            35
 
 | 레이어 | 선택 | 이유 |
 |---|---|---|
-| Runtime | **Python 3.11+**, 모든 모듈 상단에 `from __future__ import annotations` | type hint·dataclass 기반, GitHub Actions runner에서 사용 가능 |
-| Orchestrator | **GitHub Actions + Codex auth** | cron 구동, 매 실행마다 fresh repo clone, 네이티브 `git push` 권한, KST 슬롯 guard |
-| 병렬성 | **`concurrent.futures.ThreadPoolExecutor`** (fetch 5, enrich 8) | I/O bound — thread로 충분, asyncio 복잡도 회피 |
-| RSS / Atom | **`feedparser` ≥ 6.0.10** | 깨진 피드에 관대, Atom/RSS 변종 정규화 |
+| Runtime | **Python 3.11+**, 모든 모듈 상단에 `from __future__ import annotations` | type hint·dataclass 기반 |
+| Orchestrator | **클라우드 예약 세션 (Claude Code)** | 하루 네 번 fresh repo clone 위에서 루틴 프롬프트를 처음부터 끝까지 수행. 2026-07에 GitHub Actions + Codex auth로 옮겼던 실행을 다시 예약 세션으로 되돌렸다 |
+| 병렬성 | **`concurrent.futures.ThreadPoolExecutor`** (수집 24, 본문 8) + 호스트별 pacing | I/O bound — thread로 충분, asyncio 복잡도 회피 |
+| 채널 수집 | 형식 자동 판별 수집기 하나 + **`feedparser` ≥ 6.0.10** | RSS/Atom·JSON·Markdown changelog·HTML 목록·사이트맵을 한 경로로 |
 | HTML 추출 | **`trafilatura` ≥ 1.12** + `BeautifulSoup4` + `lxml` | 오픈소스 기사 본문 추출에서 정밀도 최상위 |
 | HTTP | **`requests` ≥ 2.31** + 20초 default timeout | 호출별 timeout, 구조화된 에러 처리 |
 | Time | **`python-dateutil` ≥ 2.8** | ISO-8601 + RFC-822 강건 파싱 |
-| Config | **`pyyaml` ≥ 6.0** for `sources.yaml` and `profile.md` | 사람이 직접 편집, push-to-deploy |
-| 학술 API | arXiv, Semantic Scholar, OpenAlex, Papers With Code | 넓은 학술 커버리지. optional key는 quota 개선용이고 baseline에는 필수 아님 |
-| Delivery | **Telegram Bot API** (HTML mode, sendMessage) + **Notion API** (`notion-client` ≥ 2.2) | Telegram = push, Notion = 선택적 archive — 둘 다 무료 |
-| Brief 작성 | **Codex** — affinity 점수 + 산문 작성 | LLM이 큐레이션 판단을 담당, 결정론적 Python이 그것을 감쌈 |
-| Storage | Two-branch git: `main`에 `state/seen.json`, `claude/brief-stream`에 `briefs/*.md`, `state/raw/*.json`, Obsidian notes, graph clusters, `briefs.json` | race-safe dedup state + 웹/Obsidian-followable archive |
-| Graph layer | deterministic Obsidian export + relation/cluster builder | embedding이나 유료 vector DB 없이 brief artifact에서 graph note 재생성 |
-| KakaoTalk relay | Android-side relay가 Telegram 메시지를 forward | 카카오 오픈채팅 push의 공식 API 부재 |
+| Config | **`pyyaml` ≥ 6.0** — 채널 목록, 전용 수집기, X 등급표, 어휘 사전, `profile.md` | 사람이 직접 편집, push-to-deploy |
+| X | 자체 호스팅 relay (serverless) → 팔로잉 타임라인 | 정식 API 없이 raw 텍스트만. 토큰은 relay 밖으로 나오지 않는다 |
+| Brief 작성 | 예약 세션의 모델 — 점수화 + 선별 + 산문 작성 | LLM이 큐레이션 판단을 담당, 결정론적 Python이 그것을 감싼다 |
+| 검증 | `verify_brief` (네트워크 대조) + `postcheck` (오프라인 관문) | 모델 출력과 발행 사이에 코드가 선다 |
+| Delivery | **Telegram Bot API** (HTML mode, sendMessage) · 선택적 **Notion API** archive | Telegram = push, Notion = best-effort archive — 둘 다 무료 |
+| Storage | Two-branch git: `main`에 설정·`state/seen.json`·`state/last_run.json`, `claude/brief-stream`에 `briefs/`·수집 기록·검증 장부·Obsidian notes·graph·`briefs.json` | race-safe 상태 + 웹/Obsidian-followable archive |
+| Graph layer | deterministic Obsidian export + relation/cluster builder (`networkx`) | embedding이나 유료 vector DB 없이 brief artifact에서 graph note 재생성 |
+| KakaoTalk relay | Telegram 메시지를 오픈채팅으로 forward | 카카오 오픈채팅 push의 공식 API 부재 |
 
-벡터 DB 없음. 외부 점수화 서비스 없음. 의도적으로 가볍고 작다. 예정된 작성 실행에는 Codex auth를 쓰고, 수집/전송 credential은 repository secret에 둔다.
+벡터 DB 없음. 외부 점수화 서비스 없음. 유료 API 없음. 의도적으로 가볍고 작다.
 
 ---
 
@@ -505,24 +487,24 @@ Reddit / 저권위 social smoke            35
 
 | 장애 | 동작 |
 |---|---|
-| 소스 5xx / timeout | fetcher가 `[]` + warning log 반환. orchestrator가 `failures[source_id]` 기록. 다른 소스는 계속. |
-| arXiv rate limit (3s/req) | 소스별 `RateLimiter`가 inter-request delay 강제. |
-| HuggingFace API schema 변경 | `hf_papers` URL을 canonical `arxiv.org/abs/...`로 정규화해 `arxiv_ai`와 cross-source dedup 정상 동작. |
-| 학술 API quota / timeout | Semantic Scholar, OpenAlex, Papers With Code는 source-level warning 후 fail-open. 다른 학술 소스는 계속. |
-| Reddit 429 / RSS 차단 | Reddit smoke source는 `[]` 반환 + cap 유지. 슬롯 송출의 필수 조건이 아님. |
-| OpenReview API challenge | API access를 가정하지 않고 `vercel_watch`로 venue page를 감시. |
-| 환각 claim 위험 | Step 8.5가 load-bearing claim 원문 URL을 fetch해 검증. 검증 실패 claim은 제거/완화하거나 item 자체를 교체. |
-| 묵은 topic 누수 | `postcheck.py`가 시간 표기 누락과 slot window 위반을 reject. Codex가 publish 전에 rewrite/replace/drop. |
-| Telegram chunk 송신 실패 | 메시지별 try/except + 1회 retry with backoff. 실패 메시지가 다음 메시지 차단 안 함. |
+| 채널 5xx / timeout | 수집기가 `[]` + warning 반환, 건강 장부에 `error` 기록. 다른 채널은 계속. |
+| 채널이 며칠째 죽어 있음 | 연속 실패 임계를 넘기면 발행 뒤 자가 복구 — 같은 사이트 안에서 복구 → 동등한 채널로 교체 → (최후) 끄기. |
+| 앞 회차가 통째로 실패 | 구간 시작점이 옮겨지지 않았으므로 다음 회차의 구간이 그만큼 길어진다(최대 36시간). 사이의 소식이 사라지지 않는다. |
+| 웹 반영(push) 실패 | 재시도 3회 후 Telegram 알림. 구간 시작점을 옮기지 않아 다음 회차가 같은 구간을 다시 본다. |
+| 묵은 글이 순위 사이트에 재등장 | first-seen 장부에 이미 있으면 구간 밖. 처음 보는 글이어도 원문 발행 시점을 다시 확인해 "재부각"으로 쓰거나 뺀다. |
+| 예전 글의 수정 시각이 갱신됨 | 수정 시각은 뜬 시각이 아니다. 처음 수집한 시각으로 판정. |
+| 환각 claim 위험 | 모델이 원문과 대조 → `verify_brief`가 출처·시각·링크·근거·수치를 코드로 대조 → `postcheck`가 발행을 막는다. |
+| 죽은 링크 | 링크를 실제로 열어 확인. 죽었으면 수집된 다른 주소로 바꾸거나 토픽을 뺀다. |
+| 원문에 없는 수치 | exit 9. 수치를 고치거나 지운다. |
+| 조용한 구간 (토픽 3개 미만) | 점수 완화 → 외부 보강 → 직전 24시간 역보충 순서. 그래도 안 되면 짧게 보내고 `floor_unmet`을 남긴다. |
+| X 타임라인 읽기 실패 | 계정별 예비 경로로 일부만 받고, 브리프에 "받지 못한 경로" 한 줄을 붙인다. `x_coverage`로 실제 커버리지를 남긴다. |
+| X relay 인증 만료 | 예약 세션이 고칠 수 없는 경로 — 받지 못한 경로로 알리고 나머지 채널로 브리프를 낸다. |
+| Telegram chunk 송신 실패 | 메시지별 try/except + 1회 retry with backoff. 실패 메시지가 다음 메시지를 막지 않는다. |
 | Notion API 5xx | log 후 진행. Telegram은 그대로 송출. Notion archive는 best-effort. |
-| Gmail connector 부재 | Gmail newsletter source는 현재 config에서 비활성. 재활성 후 auth가 없으면 noisy failure 대신 `gmail_status=disabled`로 요약. |
-| YouTube RSS 불안정 | `youtube_ai`는 feed endpoint 안정화 전까지 비활성. 매 슬롯 noisy failure 없음. |
-| Codex auth 부재 | workflow가 `CODEX_ACCESS_TOKEN` 또는 `CODEX_AUTH_JSON`를 작성 단계 전에 확인하고, 약한 브리프를 조용히 보내지 않고 명시 실패. |
-| GitHub Actions 조기/지연 trigger | workflow가 KST slot을 계산하고 필요시 boundary까지 대기하며, 10:00 / 14:00 / 18:00 / 22:00 KST에만 publish. |
-| GitHub Actions repo race | `state/seen.json`은 `main`에 push; `push_brief_stream.sh`가 `origin/claude/brief-stream` tip 위 temp index를 만들고 fast-forward push, 동시 update 시 retry. |
-| 조용한 branch publish 실패 | `verify_main_brief.py`가 원격 branch에서 `briefs/$DATE-$SLOT.md`와 `obsidian/briefs/brief-$DATE-$SLOT.md` 존재를 확인. 누락 시 Telegram alert. |
-| enrich 단일 URL 실패 | 항목별 try/except, `body_excerpt=""`로 두고 점수화 계속. |
-| env 변수 부재 (TELEGRAM_*) | Delivery가 warning + exit 0 (workflow를 죽이지 않음). |
+| 동시 push race | `state/*`는 `main`에 rebase 후 재시도. `claude/brief-stream`은 원격 tip 위에 temp index로 fast-forward push, 동시 update 시 retry. |
+| 조용한 branch publish 실패 | 원격 branch에서 브리프와 Obsidian export 존재를 확인. 누락 시 Telegram alert. |
+| 본문 추출 단일 URL 실패 | 항목별 try/except, `body_excerpt=""`로 두고 점수화 계속. |
+| env 변수 부재 (TELEGRAM_*) | Delivery가 warning + exit 0 (회차를 죽이지 않음). |
 
 ---
 
@@ -531,74 +513,86 @@ Reddit / 저권위 social smoke            35
 브리프 markdown 구조 (`briefs/$DATE-$SLOT.md`):
 
 ```markdown
-# Trendchaser: 4월 30일 10시 기준 최신 AI/Dev 소식
+# Trendchaser: 12월 13일 10시 기준 최신 AI/Dev 소식!
 
 <!-- TG-SPLIT -->
 
-## [AI] 🚀 모델 SDK 공개
+## [AI] 에이전트 SDK 정식 공개
 
-▸ 무엇: Anthropic이 새 모델 SDK를 공개.
-▸ 새 점: 도구 호출과 메모리 관리를 한 단계 추상화.
-▸ 의의: agent framework와 기존 API 사이의 간극을 줄임.
+▸ 무엇: 도구 호출과 메모리를 한 단계 추상화한 공식 SDK가 나왔다.
+▸ 새 점: 기존 API 위에서 장기 실행 작업을 중단·재개할 수 있다.
+▸ 쓸모: 직접 짠 에이전트 루프를 걷어낼 수 있다.
 
 <!-- DETAIL -->
-
 웹사이트에만 실리는 확장 해설 3-4문단. 배경, 핵심 내용, 작동 방식,
 의의와 한계를 Telegram card보다 길게 설명한다.
 
-(출처: anthropic_news — https://www.anthropic.com/news/agent-sdk — 2시간 전)
+(출처: anthropic_news — https://www.anthropic.com/news/... — 2026-12-13 09:40 KST, 약 0시간 전)
 
 <!-- TG-SPLIT -->
 
-## [General] 런타임 릴리스
+## [Dev] 런타임 릴리스
 
 ▸ 무엇: ...
 
 <!-- TG-SPLIT -->
 
-> 생성 2026-04-30 10:02 KST · 직전 슬롯 이후 13시간 스캔 · raw 201 → dedup 190 → 선정 7
+> 생성 2026-12-13 10:04 KST · 직전 브리프 이후 12시간 · 후보 5,210 → 구간 안 412 → dedup 371 → 선정 8
+> ⚠ 이번 회차에 받지 못한 경로: X 팔로잉 (빈 응답)
+
+<!-- TG-SPLIT -->
 
 ---
-*Failed sources: 없음*
-*Diagnostics: top_signal=anthropic_news(2.43), oldest_picked=8h ago · hallu_fetched=8, hallu_fetch_failed=0*
+*Failed sources: 없음 · dedup_skipped: 41*
+*Diagnostics: top_signal=anthropic_news(2.40), since_basis=last_run, health={ok=1391 empty=58 blocked=21 dead=9 error=9}, crossref=2, hallu_fetched=8, hallu_fetch_failed=0, x_coverage=61/164 · newest=2026-12-13T00:52 · path=timeline*
 <!-- TC-SCORES {"1":{"signal":90,"affinity":85,"recency":100,"novelty":100,"velocity":50,"freshness":100}} -->
 ```
 
-Telegram은 `<!-- TG-SPLIT -->` topic segment마다 메시지를 하나씩 받는다. `<!-- DETAIL -->` 구간, diagnostics footer, `TC-SCORES` 주석은 Telegram에서 제거되고 brief 파일과 웹 archive에만 남는다.
+위 숫자는 형식을 보이기 위한 예시다.
+
+- **출처 줄은 형식이 하나다**: `(출처: {source_id} — {수집된 URL} — YYYY-MM-DD HH:MM KST, 약 N시간 전)`. URL은 이번 회차에 수집된 주소 그대로, 시각은 도구가 수집 기록에서 써 넣는다. 순위·집계에서 온 토픽은 본문에서 그 시각이 무엇의 시각인지("커뮤니티에서 지금 회자") 밝힌다.
+- **받지 못한 경로** 줄은 실패한 전용 수집기가 있을 때만 붙고, Telegram으로도 간다.
+- Telegram은 `<!-- TG-SPLIT -->` 구간마다 메시지를 하나씩 받는다. 토픽 N개면 제목 + 토픽 N + 수집 줄 = N+2 메시지. `<!-- DETAIL -->` 구간, diagnostics footer, `TC-SCORES` 주석은 Telegram에서 제거되고 brief 파일과 웹 archive에만 남는다.
 
 ---
 
 ## Telemetry & 검증
 
-현재 PRISMA-Codex 검증 gate:
-
-| Test | 결과 |
+| 기록 | 내용 |
 |---|---|
-| Fetch/dedupe/enrich/shortlist artifact | `state/raw/$DATE-$SLOT.{json,dedup.json,enriched.json,shortlist.json}` |
-| 환각 검증 기록 | footer에 `hallu_fetched=N, hallu_fetch_failed=M` 필수 |
-| Postcheck | topic 시간 표기, slot-window freshness, 환각 검증 기록 확인 |
-| Publish check | canonical brief + Obsidian export가 `origin/claude/brief-stream`에 존재하는지 확인 |
-| Website bridge | `push_brief_stream.sh`가 `taewoopark.com/trendchaser`용 `briefs.json` 재생성 |
-| Delivery self-test | HTML escape, underscore URL, split marker, chunk fallback, Notion blocks, env-missing exit 0 커버 |
+| 회차 artifact | 수집 원본, dedup, 본문 발췌, shortlist, 검증 장부가 회차마다 `claude/brief-stream`에 남는다 |
+| 구간 근거 | footer `since_basis=last_run / capped / fallback` — 구간 시작점을 어디서 얻었는지 |
+| 채널 건강 | footer `health={ok= empty= blocked= dead= error=}` + 회차별 건강 장부 |
+| X 커버리지 | footer `x_coverage=새 글 확인 계정/팔로잉 수 · newest · path` |
+| 검증 기록 | footer `hallu_fetched=N, hallu_fetch_failed=M`, 탈락 토픽은 `postcheck_dropped=N(사유)` |
+| 발행 관문 | `postcheck OK: N topics, M inside the interval`이 아니면 발행하지 않는다 |
+| Publish check | canonical brief + Obsidian export가 원격 `claude/brief-stream`에 존재하는지 확인 |
+| Website bridge | 발행 단계가 `taewoopark.com/trendchaser`용 `briefs.json`을 재생성 |
+| 채널 변경 기록 | 복구·교체·끄기는 사유와 함께 한 줄씩 남는다 |
 
-라이브: PRISMA-Codex가 매일 KST 10:00 / 14:00 / 18:00 / 22:00에 실행된다. 최근 브리프는 card/detail 포맷, `hallu_*` diagnostics, 웹사이트용 `TC-SCORES` footer, `by Codex` 생성 footer를 모두 포함한다.
+구현 레포의 오프라인 self-test(구간 판정, 채널 판별, 검증 관문, 자가 복구, X 수집, 전송 포맷 등 28개 모듈)와 relay 단위 테스트가 변경마다 돈다. 2026-12-13 개정은 이 테스트 전체 통과 상태에서 `main`에 반영됐다.
 
 ---
 
 ## 설계 원칙
 
+- **"새로 뜬 것"만.** 기준은 "최근 24시간"이 아니라 "직전 브리프 이후"다. 좋은 글이어도 지난번에 이미 볼 수 있었던 것이면 소식이 아니다.
 - **뉴스 브리프 톤, LinkedIn 톤이 아님.** 압축 topic card + 근거 있는 상세 해설. bullet salad·"thought leadership"·"획기적인" 같은 공허한 형용사 없음.
-- **시간 단위 신선도.** 3시간 전 기사가 어제 기사를 이긴다 — 어제 게 기술적으로 "더 적합"하더라도. 한물간 승리는 승리가 아니다.
-- **누적 dedup.** 송출된 모든 브리프에 대한 14일 rolling window. 중복은 소스 단계에서 제거.
-- **출처 URL 무결성.** 수집기가 실제로 모은 URL만. 합성·단축·검색 결과 대체 금지. 검증 실패 시 항목 자체 제외.
-- **장애 격리.** HuggingFace 503이 GitHub trending 피드를 끌고 내려가지 않는다. 각 소스는 best-effort, 파이프라인은 가진 것을 송출한다.
-- **Push to deploy.** `profile.md` 또는 `sources.yaml` 편집 후 `main`에 push하면 다음 슬롯부터 반영. 재시작·재배포 필요 없음.
+- **모델은 쓰고, 코드가 확인한다.** 출처·시각·링크·수치는 모델의 주의력이 아니라 수집 기록과의 대조로 보장한다. 시각은 손으로 쓰지 않는다.
+- **1차 발신 우선.** 같은 사건이면 당사자의 발표가 출처다. 보도·순위·리포스트는 발견과 확산의 신호이지 사실의 근거가 아니다.
+- **누적 dedup.** 송출된 모든 브리프에 대한 14일 rolling window. URL이 달라도 같은 사건이면 한 번만.
+- **출처 URL 무결성.** 수집기가 실제로 모은 URL만. 합성·단축·검색 결과 대체 금지. 검증 실패 시 토픽 자체 제외.
+- **장애 격리와 가시성.** 한 채널의 실패가 다른 채널을 끌고 내려가지 않는다. 받지 못한 경로는 숨기지 않고 브리프에 적는다.
+- **스스로 고친다.** 죽은 채널은 다음 회차 전에 복구하거나 교체한다. 사람이 1,488개를 지켜보지 않는다.
+- **Push to deploy.** `profile.md`, 채널 목록, 어휘 사전을 편집해 `main`에 push하면 다음 슬롯부터 반영. 재시작·재배포 필요 없음.
 
 ---
 
 ## 진행 상태
 
-라이브 운영 중. 매일 KST 10:00 / 14:00 / 18:00 / 22:00에 PRISMA-Codex가 실행되어 위 KakaoTalk 오픈채팅으로 송출됩니다.
+라이브 운영 중. 매일 KST 10:00 / 14:00 / 18:00 / 22:00에 예약 세션이 실행되어 위 KakaoTalk 오픈채팅과 [웹 archive](https://taewoopark.com/trendchaser)로 송출됩니다.
+
+2026-12-13 개정(구간 모델, `[AI]`/`[Dev]` 두 섹션, 채널 1,488개, 검증 관문, 채널 자가 복구, X 팔로잉 타임라인)이 12월 13일 10시 슬롯부터 적용됩니다. X 타임라인 경로는 배포 직후 점검에서 실제 응답과 다음 쪽 넘김까지 확인했고, 정기 회차에서의 안정성은 며칠 더 지켜봅니다 — 그동안 계정별 예비 경로를 남겨 둡니다.
 
 ---
 
@@ -608,6 +602,7 @@ Telegram은 `<!-- TG-SPLIT -->` topic segment마다 메시지를 하나씩 받�
 
 | 날짜 | 노트 | 한 줄 요약 |
 |---|---|---|
+| 2026-12-13 | [`releases/2026-12-13.ko.md`](./releases/2026-12-13.ko.md) · [English](./releases/2026-12-13.md) | 구간 모델 — "직전 브리프 이후 새로 뜬 것"만. `[AI]`/`[Dev]` 두 섹션, 채널 184 → 1,488개, 검증 관문, 채널 자가 복구, X 팔로잉 타임라인 164계정 |
 | 2026-07-07 | [`releases/2026-07-07.ko.md`](./releases/2026-07-07.ko.md) · [English](./releases/2026-07-07.md) | PRISMA-Codex 전환 - GitHub Actions + Codex auth, 실효 enabled 채널 184개, 학술/소스 대확장, 교차 소스 확인, 정시 슬롯 guard 반영 |
 | 2026-06-12 | [`releases/2026-06-12.ko.md`](./releases/2026-06-12.ko.md) · [English](./releases/2026-06-12.md) | 현재 PRISMA 루프 문서화 - enabled 소스 67개, X follow-list fan-out, topic-card 브리프, 환각 검증, GraphRAG export, ff-only `brief-stream` publish 반영 |
 | 2026-05-11 | [`releases/2026-05-11.ko.md`](./releases/2026-05-11.ko.md) · [English](./releases/2026-05-11.md) | 신선도 게이트 정착 — 묵은 글이 "방금 공개"로 오인되던 회귀 종료, 사망한 Meta·Mistral RSS를 라이브 release atom으로 교체, X 채널 신호 복구 |
@@ -636,5 +631,5 @@ Telegram은 `<!-- TG-SPLIT -->` topic segment마다 메시지를 하나씩 받�
 ---
 
 <p align="center">
-  <sub>Trendchaser — 분산하고, 점수 매기고, 수렴한다.</sub>
+  <sub>Trendchaser — 분산하고, 구간으로 거르고, 수렴한다.</sub>
 </p>

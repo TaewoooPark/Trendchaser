@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 966" role="img">
+  <defs>
+    <style>
+      text{font-family:'Pretendard','Pretendard Variable',-apple-system,BlinkMacSystemFont,'Segoe UI','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,sans-serif;fill:#e9eaec;}
+      .m{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;}
+      .c{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#a9abb1;font-size:10.5px;}
+      .cap{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#8b8e96;font-size:10.5px;letter-spacing:.16em;}
+      .lb{font-size:14.5px;font-weight:500;}
+      .edge{fill:none;stroke:#e9eaec;stroke-width:1.15;}
+      .rail{fill:none;stroke:#a9abb1;stroke-width:1.1;stroke-dasharray:5 4;}
+      .node{fill:#0d0e11;stroke:#e9eaec;stroke-width:1.5;}
+      .fill{fill:#e9eaec;stroke:#e9eaec;stroke-width:1.5;}
+    </style>
+    <marker id="a" markerWidth="9" markerHeight="9" refX="6.4" refY="3" orient="auto"><path d="M0,0 L6.4,3 L0,6 Z" fill="#e9eaec"/></marker>
+    <marker id="r" markerWidth="9" markerHeight="9" refX="6.4" refY="3" orient="auto"><path d="M0,0 L6.4,3 L0,6 Z" fill="#a9abb1"/></marker>
+  </defs>
+  <rect width="1240" height="966" fill="#0d0e11"/>
+  <rect x="8" y="8" width="1224" height="950" fill="none" stroke="#e9eaec" stroke-width="1.5"/>
+  <text x="44" y="56" font-size="27" font-weight="800" letter-spacing="0.01em">TRENDCHASER</text>
+  <text x="46" y="75" class="m" font-size="10.5" fill="#a9abb1" letter-spacing="0.22em">SIGNAL FLOW &#8212; 2026.12</text>
+  <text x="1196" y="52" text-anchor="end" font-size="10.5" fill="#a9abb1" letter-spacing="0.14em" style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace">RUNS 4&#215; DAILY</text>
+  <text x="1196" y="69" text-anchor="end" class="m" font-size="10" fill="#8b8e96">10:00 / 14:00 / 18:00 / 22:00 KST</text>
+  <line x1="40" y1="90" x2="1200" y2="90" stroke="#2c2e34" stroke-width="1"/>
+  <text x="44" y="124" class="cap">01 &#8212; COLLECT &amp; JUDGE</text>
+  <text x="44" y="412" class="cap">02 &#8212; WRITE &amp; VERIFY</text>
+  <text x="44" y="636" class="cap">03 &#8212; PUBLISH, IN THIS ORDER</text>
+  <path class="rail" d="M380,747 L380,880"/>
+  <path class="rail" d="M1010,747 L1010,870 Q1010,880 1000,880 L36,880 Q26,880 26,870 L26,266 Q26,256 36,256 L45,256" marker-end="url(#r)"/>
+  <text x="640" y="899" text-anchor="middle" class="c">carried into the next run &#8212; new interval start &#183; seen items &#183; repaired channel list</text>
+  <line x1="50" y1="150" x2="50" y2="362" stroke="#e9eaec" stroke-width="1.1"/>
+  <text x="62" y="168" font-size="13.5" font-weight="700">Channel list</text>
+  <text x="62" y="183" class="c">1,488 channels &#183; 807 hosts</text>
+  <circle class="fill" cx="300" cy="170" r="3.3"/>
+  <text x="62" y="226" font-size="13.5" font-weight="700">Dedicated collectors</text>
+  <text x="62" y="241" class="c">Hugging Face &#183; HN &#183; social search</text>
+  <circle class="fill" cx="300" cy="228" r="3.3"/>
+  <text x="62" y="284" font-size="13.5" font-weight="700">X following timeline</text>
+  <text x="62" y="299" class="c">164 accounts &#183; private relay</text>
+  <circle class="fill" cx="300" cy="286" r="3.3"/>
+  <text x="62" y="344" font-size="13.5" font-weight="700">Run state</text>
+  <text x="62" y="359" class="c">interval start &#183; first-seen ledger</text>
+  <circle class="fill" cx="300" cy="346" r="3.3"/>
+  <path class="edge" d="M300,170 C348,172 362,222 384,241"/>
+  <path class="edge" d="M300,228 C338,228 360,238 383,243"/>
+  <path class="edge" d="M300,286 C343,284 362,262 384,247"/>
+  <path class="edge" d="M300,346 C470,347 540,330 543,204" marker-end="url(#a)"/>
+  <path class="edge" d="M396,244 C460,244 471,196 537,196" marker-end="url(#a)"/>
+  <path class="edge" d="M551,196 C615,196 626,244 692,244" marker-end="url(#a)"/>
+  <path class="edge" d="M706,244 C770,244 771,196 837,196" marker-end="url(#a)"/>
+  <path class="edge" d="M851,196 C915,196 911,244 977,244" marker-end="url(#a)"/>
+  <path class="edge" d="M991,244 C1055,244 1046,196 1112,196" marker-end="url(#a)"/>
+  <path class="edge" style="stroke-width:1.3" d="M1126,197 C1182,200 1204,250 1204,300 C1204,356 1090,372 900,384 C640,400 200,392 200,472" marker-end="url(#a)"/>
+  <path class="edge" d="M206,479 C330,479 430,452 552,452" marker-end="url(#a)"/>
+  <path class="edge" d="M566,451 C680,451 780,488 892,488" marker-end="url(#a)"/>
+  <path class="edge" d="M555,457 C470,560 300,560 207,486" marker-end="url(#a)"/>
+  <text x="370" y="499" text-anchor="middle" class="c">fix or drop, then re-verify (max 3)</text>
+  <path class="edge" d="M200,551 L200,489" marker-end="url(#a)"/>
+  <circle class="node" cx="200" cy="556" r="4.5"/>
+  <text x="212" y="560" class="m" font-size="10.5" fill="#a9abb1">profile.md</text>
+  <path class="edge" style="stroke-width:.9" d="M560,458 Q560,495 560,532"/>
+  <circle class="node" cx="560" cy="536" r="3.6"/>
+  <text x="560" y="557" text-anchor="middle" class="c">source</text>
+  <path class="edge" style="stroke-width:.9" d="M560,458 Q589,512 618,532"/>
+  <circle class="node" cx="618" cy="536" r="3.6"/>
+  <text x="618" y="557" text-anchor="middle" class="c">time</text>
+  <path class="edge" style="stroke-width:.9" d="M560,458 Q618,512 676,532"/>
+  <circle class="node" cx="676" cy="536" r="3.6"/>
+  <text x="676" y="557" text-anchor="middle" class="c">link</text>
+  <path class="edge" style="stroke-width:.9" d="M560,458 Q647,512 734,532"/>
+  <circle class="node" cx="734" cy="536" r="3.6"/>
+  <text x="734" y="557" text-anchor="middle" class="c">evidence</text>
+  <path class="edge" style="stroke-width:.9" d="M560,458 Q676,512 792,532"/>
+  <circle class="node" cx="792" cy="536" r="3.6"/>
+  <text x="792" y="557" text-anchor="middle" class="c">numbers</text>
+  <text x="676" y="577" text-anchor="middle" class="c" fill="#8b8e96">each checked against what this run collected</text>
+  <path class="edge" style="stroke-width:1.3" d="M906,489 C1130,489 1210,560 1080,606 C900,668 170,610 170,732" marker-end="url(#a)"/>
+  <path class="edge" d="M176,740 L372,740" marker-end="url(#a)"/>
+  <path class="edge" d="M386,740 L582,740" marker-end="url(#a)"/>
+  <path class="edge" d="M596,740 L792,740" marker-end="url(#a)"/>
+  <path class="edge" d="M806,740 L1002,740" marker-end="url(#a)"/>
+  <path class="edge" d="M590,746 L590,816" marker-end="url(#a)"/>
+  <text x="600" y="786" class="c">relay</text>
+  <path class="edge" d="M596,824 L760,824" marker-end="url(#a)"/>
+  <circle class="node" cx="590" cy="824" r="6"/>
+  <text x="590" y="848" text-anchor="middle" font-size="12.5" font-weight="600">KakaoTalk open chat</text>
+  <circle class="fill" cx="770" cy="824" r="7"/>
+  <text x="770" y="848" text-anchor="middle" font-size="12.5" font-weight="600">open-chat readers</text>
+  <circle class="node" cx="390" cy="244" r="6"/>
+  <text x="404" y="271" class="lb"><tspan class="m" fill="#6f727a">1 </tspan>Collect</text>
+  <text x="404" y="287" class="c">parallel, ~2 min</text>
+  <circle class="node" cx="545" cy="196" r="6"/>
+  <text x="545" y="161" text-anchor="middle" class="lb"><tspan class="m" fill="#6f727a">2 </tspan>Interval gate</text>
+  <text x="545" y="178" text-anchor="middle" class="c">last brief &lt; surfaced &#8804; now</text>
+  <circle class="node" cx="700" cy="244" r="6"/>
+  <text x="700" y="271" text-anchor="middle" class="lb"><tspan class="m" fill="#6f727a">3 </tspan>Topic filter</text>
+  <text x="700" y="287" text-anchor="middle" class="c">AI / dev vocabulary</text>
+  <circle class="node" cx="845" cy="196" r="6"/>
+  <text x="845" y="161" text-anchor="middle" class="lb"><tspan class="m" fill="#6f727a">4 </tspan>Dedupe</text>
+  <text x="845" y="178" text-anchor="middle" class="c">vs. 14 days of briefs</text>
+  <circle class="node" cx="985" cy="244" r="6"/>
+  <text x="985" y="271" text-anchor="middle" class="lb"><tspan class="m" fill="#6f727a">5 </tspan>Read sources</text>
+  <text x="985" y="287" text-anchor="middle" class="c">body text, top 60</text>
+  <circle class="node" cx="1120" cy="196" r="6"/>
+  <text x="1120" y="161" text-anchor="middle" class="lb"><tspan class="m" fill="#6f727a">6 </tspan>Shortlist</text>
+  <text x="1120" y="178" text-anchor="middle" class="c">3&#215; the quota</text>
+  <circle class="node" cx="200" cy="480" r="6"/>
+  <text x="186" y="477" text-anchor="end" class="lb"><tspan class="m" fill="#6f727a">7 </tspan>Curate &amp; write</text>
+  <text x="186" y="493" text-anchor="end" class="c">[AI] and [Dev] topics</text>
+  <circle class="node" cx="560" cy="452" r="6"/>
+  <text x="560" y="433" text-anchor="middle" class="lb"><tspan class="m" fill="#6f727a">8 </tspan>Verify</text>
+  <circle class="node" cx="900" cy="488" r="6"/>
+  <text x="900" y="453" text-anchor="middle" class="lb"><tspan class="m" fill="#6f727a">9 </tspan>Publish gate</text>
+  <text x="900" y="470" text-anchor="middle" class="c">any failure &#8594; nothing ships</text>
+  <circle class="node" cx="170" cy="740" r="6"/>
+  <text x="156" y="745" text-anchor="end" class="lb"><tspan class="m" fill="#6f727a">10 </tspan>Web</text>
+  <text x="170" y="765" text-anchor="middle" class="c">brief-stream &#8594; briefs.json</text>
+  <text x="170" y="780" text-anchor="middle" class="m" font-size="10.5" fill="#a9abb1">taewoopark.com/trendchaser</text>
+  <circle class="node" cx="380" cy="740" r="6"/>
+  <text x="380" y="721" text-anchor="middle" class="lb"><tspan class="m" fill="#6f727a">11 </tspan>State</text>
+  <text x="392" y="765" class="c">seen items &#183; interval start</text>
+  <circle class="node" cx="590" cy="740" r="6"/>
+  <text x="590" y="721" text-anchor="middle" class="lb"><tspan class="m" fill="#6f727a">12 </tspan>Telegram</text>
+  <circle class="node" cx="800" cy="740" r="6"/>
+  <text x="800" y="721" text-anchor="middle" class="lb"><tspan class="m" fill="#6f727a">13 </tspan>Vault</text>
+  <text x="800" y="765" text-anchor="middle" class="c">Obsidian notes + graph</text>
+  <circle class="node" cx="1010" cy="740" r="6"/>
+  <text x="1010" y="721" text-anchor="middle" class="lb"><tspan class="m" fill="#6f727a">14 </tspan>Channel check</text>
+  <text x="1022" y="765" class="c">repair &#8594; replace &#8594; disable</text>
+  <line x1="40" y1="918" x2="1200" y2="918" stroke="#2c2e34" stroke-width="1"/>
+  <circle cx="52" cy="937" r="4" fill="#0d0e11" stroke="#e9eaec" stroke-width="1.5"/>
+  <text x="64" y="941" class="c">pipeline stage</text>
+  <circle cx="172" cy="937" r="4" fill="#e9eaec"/>
+  <text x="184" y="941" class="c">input / endpoint</text>
+  <path class="rail" d="M306,937 L332,937"/>
+  <text x="340" y="941" class="c">carried to the next run</text>
+  <text x="1196" y="941" text-anchor="end" class="c" fill="#8b8e96">only what surfaced since the last brief</text>
+</svg>

@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 966" role="img">
+  <defs>
+    <style>
+      text{font-family:'Pretendard','Pretendard Variable',-apple-system,BlinkMacSystemFont,'Segoe UI','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,sans-serif;fill:#0a0a0a;}
+      .m{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;}
+      .c{font-family:'Pretendard','Pretendard Variable',-apple-system,BlinkMacSystemFont,'Segoe UI','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,sans-serif;fill:#6b6b6b;font-size:10.5px;}
+      .cap{font-family:'Pretendard','Pretendard Variable',-apple-system,BlinkMacSystemFont,'Segoe UI','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,sans-serif;fill:#8f8f8f;font-size:10.5px;letter-spacing:.16em;}
+      .lb{font-size:14.5px;font-weight:500;}
+      .edge{fill:none;stroke:#0a0a0a;stroke-width:1.15;}
+      .rail{fill:none;stroke:#6b6b6b;stroke-width:1.1;stroke-dasharray:5 4;}
+      .node{fill:#ffffff;stroke:#0a0a0a;stroke-width:1.5;}
+      .fill{fill:#0a0a0a;stroke:#0a0a0a;stroke-width:1.5;}
+    </style>
+    <marker id="a" markerWidth="9" markerHeight="9" refX="6.4" refY="3" orient="auto"><path d="M0,0 L6.4,3 L0,6 Z" fill="#0a0a0a"/></marker>
+    <marker id="r" markerWidth="9" markerHeight="9" refX="6.4" refY="3" orient="auto"><path d="M0,0 L6.4,3 L0,6 Z" fill="#6b6b6b"/></marker>
+  </defs>
+  <rect width="1240" height="966" fill="#ffffff"/>
+  <rect x="8" y="8" width="1224" height="950" fill="none" stroke="#0a0a0a" stroke-width="1.5"/>
+  <text x="44" y="56" font-size="27" font-weight="800" letter-spacing="0.01em">TRENDCHASER</text>
+  <text x="46" y="75" class="m" font-size="10.5" fill="#6b6b6b" letter-spacing="0.22em">SIGNAL FLOW &#8212; 2026.12</text>
+  <text x="1196" y="52" text-anchor="end" font-size="10.5" fill="#6b6b6b" letter-spacing="0.14em" style="font-family:'Pretendard','Pretendard Variable',-apple-system,BlinkMacSystemFont,'Segoe UI','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,sans-serif">&#54616;&#47336; 4&#54924;</text>
+  <text x="1196" y="69" text-anchor="end" class="m" font-size="10" fill="#8f8f8f">10:00 / 14:00 / 18:00 / 22:00 KST</text>
+  <line x1="40" y1="90" x2="1200" y2="90" stroke="#d8d8d8" stroke-width="1"/>
+  <text x="44" y="124" class="cap">01 &#8212; 수집 &#183; 구간 판정</text>
+  <text x="44" y="412" class="cap">02 &#8212; 작성 &#183; 검증</text>
+  <text x="44" y="636" class="cap">03 &#8212; 발행 (이 순서대로)</text>
+  <path class="rail" d="M380,747 L380,880"/>
+  <path class="rail" d="M1010,747 L1010,870 Q1010,880 1000,880 L36,880 Q26,880 26,870 L26,266 Q26,256 36,256 L45,256" marker-end="url(#r)"/>
+  <text x="640" y="899" text-anchor="middle" class="c">다음 회차로 넘어가는 것 &#8212; 새 구간 시작점 &#183; 이미 본 항목 &#183; 고쳐진 채널 목록</text>
+  <line x1="50" y1="150" x2="50" y2="362" stroke="#0a0a0a" stroke-width="1.1"/>
+  <text x="62" y="168" font-size="13.5" font-weight="700">채널 목록</text>
+  <text x="62" y="183" class="c">1,488개 &#183; 호스트 807곳</text>
+  <circle class="fill" cx="300" cy="170" r="3.3"/>
+  <text x="62" y="226" font-size="13.5" font-weight="700">전용 수집기</text>
+  <text x="62" y="241" class="c">Hugging Face &#183; HN &#183; 소셜 검색</text>
+  <circle class="fill" cx="300" cy="228" r="3.3"/>
+  <text x="62" y="284" font-size="13.5" font-weight="700">X 팔로잉 타임라인</text>
+  <text x="62" y="299" class="c">164계정 &#183; 비공개 중계</text>
+  <circle class="fill" cx="300" cy="286" r="3.3"/>
+  <text x="62" y="344" font-size="13.5" font-weight="700">회차 상태</text>
+  <text x="62" y="359" class="c">구간 시작점 &#183; 첫 수집 장부</text>
+  <circle class="fill" cx="300" cy="346" r="3.3"/>
+  <path class="edge" d="M300,170 C348,172 362,222 384,241"/>
+  <path class="edge" d="M300,228 C338,228 360,238 383,243"/>
+  <path class="edge" d="M300,286 C343,284 362,262 384,247"/>
+  <path class="edge" d="M300,346 C470,347 540,330 543,204" marker-end="url(#a)"/>
+  <path class="edge" d="M396,244 C460,244 471,196 537,196" marker-end="url(#a)"/>
+  <path class="edge" d="M551,196 C615,196 626,244 692,244" marker-end="url(#a)"/>
+  <path class="edge" d="M706,244 C770,244 771,196 837,196" marker-end="url(#a)"/>
+  <path class="edge" d="M851,196 C915,196 911,244 977,244" marker-end="url(#a)"/>
+  <path class="edge" d="M991,244 C1055,244 1046,196 1112,196" marker-end="url(#a)"/>
+  <path class="edge" style="stroke-width:1.3" d="M1126,197 C1182,200 1204,250 1204,300 C1204,356 1090,372 900,384 C640,400 200,392 200,472" marker-end="url(#a)"/>
+  <path class="edge" d="M206,479 C330,479 430,452 552,452" marker-end="url(#a)"/>
+  <path class="edge" d="M566,451 C680,451 780,488 892,488" marker-end="url(#a)"/>
+  <path class="edge" d="M555,457 C470,560 300,560 207,486" marker-end="url(#a)"/>
+  <text x="370" y="499" text-anchor="middle" class="c">고치거나 빼고 다시 검증 (최대 3회)</text>
+  <path class="edge" d="M200,551 L200,489" marker-end="url(#a)"/>
+  <circle class="node" cx="200" cy="556" r="4.5"/>
+  <text x="212" y="560" class="m" font-size="10.5" fill="#6b6b6b">profile.md</text>
+  <path class="edge" style="stroke-width:.9" d="M560,458 Q560,495 560,532"/>
+  <circle class="node" cx="560" cy="536" r="3.6"/>
+  <text x="560" y="557" text-anchor="middle" class="c">출처</text>
+  <path class="edge" style="stroke-width:.9" d="M560,458 Q589,512 618,532"/>
+  <circle class="node" cx="618" cy="536" r="3.6"/>
+  <text x="618" y="557" text-anchor="middle" class="c">시각</text>
+  <path class="edge" style="stroke-width:.9" d="M560,458 Q618,512 676,532"/>
+  <circle class="node" cx="676" cy="536" r="3.6"/>
+  <text x="676" y="557" text-anchor="middle" class="c">링크</text>
+  <path class="edge" style="stroke-width:.9" d="M560,458 Q647,512 734,532"/>
+  <circle class="node" cx="734" cy="536" r="3.6"/>
+  <text x="734" y="557" text-anchor="middle" class="c">근거</text>
+  <path class="edge" style="stroke-width:.9" d="M560,458 Q676,512 792,532"/>
+  <circle class="node" cx="792" cy="536" r="3.6"/>
+  <text x="792" y="557" text-anchor="middle" class="c">수치</text>
+  <text x="676" y="577" text-anchor="middle" class="c" fill="#8f8f8f">이번 회차에 수집된 것과 하나씩 대조</text>
+  <path class="edge" style="stroke-width:1.3" d="M906,489 C1130,489 1210,560 1080,606 C900,668 170,610 170,732" marker-end="url(#a)"/>
+  <path class="edge" d="M176,740 L372,740" marker-end="url(#a)"/>
+  <path class="edge" d="M386,740 L582,740" marker-end="url(#a)"/>
+  <path class="edge" d="M596,740 L792,740" marker-end="url(#a)"/>
+  <path class="edge" d="M806,740 L1002,740" marker-end="url(#a)"/>
+  <path class="edge" d="M590,746 L590,816" marker-end="url(#a)"/>
+  <text x="600" y="786" class="c">중계</text>
+  <path class="edge" d="M596,824 L760,824" marker-end="url(#a)"/>
+  <circle class="node" cx="590" cy="824" r="6"/>
+  <text x="590" y="848" text-anchor="middle" font-size="12.5" font-weight="600">카카오톡 오픈채팅</text>
+  <circle class="fill" cx="770" cy="824" r="7"/>
+  <text x="770" y="848" text-anchor="middle" font-size="12.5" font-weight="600">오픈채팅 독자</text>
+  <circle class="node" cx="390" cy="244" r="6"/>
+  <text x="404" y="271" class="lb"><tspan class="m" fill="#b0b0b0">1 </tspan>수집</text>
+  <text x="404" y="287" class="c">전부 병렬로, 약 2분</text>
+  <circle class="node" cx="545" cy="196" r="6"/>
+  <text x="545" y="161" text-anchor="middle" class="lb"><tspan class="m" fill="#b0b0b0">2 </tspan>구간 판정</text>
+  <text x="545" y="178" text-anchor="middle" class="c">직전 브리프 &lt; 뜬 시각 &#8804; 지금</text>
+  <circle class="node" cx="700" cy="244" r="6"/>
+  <text x="700" y="271" text-anchor="middle" class="lb"><tspan class="m" fill="#b0b0b0">3 </tspan>주제 거르기</text>
+  <text x="700" y="287" text-anchor="middle" class="c">AI&#183;개발 어휘</text>
+  <circle class="node" cx="845" cy="196" r="6"/>
+  <text x="845" y="161" text-anchor="middle" class="lb"><tspan class="m" fill="#b0b0b0">4 </tspan>중복 제거</text>
+  <text x="845" y="178" text-anchor="middle" class="c">최근 14일 브리프와 대조</text>
+  <circle class="node" cx="985" cy="244" r="6"/>
+  <text x="985" y="271" text-anchor="middle" class="lb"><tspan class="m" fill="#b0b0b0">5 </tspan>본문 읽기</text>
+  <text x="985" y="287" text-anchor="middle" class="c">상위 60개 원문</text>
+  <circle class="node" cx="1120" cy="196" r="6"/>
+  <text x="1120" y="161" text-anchor="middle" class="lb"><tspan class="m" fill="#b0b0b0">6 </tspan>후보 추리기</text>
+  <text x="1120" y="178" text-anchor="middle" class="c">정원의 3배수</text>
+  <circle class="node" cx="200" cy="480" r="6"/>
+  <text x="186" y="477" text-anchor="end" class="lb"><tspan class="m" fill="#b0b0b0">7 </tspan>선별 &#183; 작성</text>
+  <text x="186" y="493" text-anchor="end" class="c">[AI] &#183; [Dev] 토픽</text>
+  <circle class="node" cx="560" cy="452" r="6"/>
+  <text x="560" y="433" text-anchor="middle" class="lb"><tspan class="m" fill="#b0b0b0">8 </tspan>검증</text>
+  <circle class="node" cx="900" cy="488" r="6"/>
+  <text x="900" y="453" text-anchor="middle" class="lb"><tspan class="m" fill="#b0b0b0">9 </tspan>발행 관문</text>
+  <text x="900" y="470" text-anchor="middle" class="c">하나라도 걸리면 발행 안 함</text>
+  <circle class="node" cx="170" cy="740" r="6"/>
+  <text x="156" y="745" text-anchor="end" class="lb"><tspan class="m" fill="#b0b0b0">10 </tspan>웹</text>
+  <text x="170" y="765" text-anchor="middle" class="c">brief-stream &#8594; briefs.json</text>
+  <text x="170" y="780" text-anchor="middle" class="m" font-size="10.5" fill="#6b6b6b">taewoopark.com/trendchaser</text>
+  <circle class="node" cx="380" cy="740" r="6"/>
+  <text x="380" y="721" text-anchor="middle" class="lb"><tspan class="m" fill="#b0b0b0">11 </tspan>기록</text>
+  <text x="392" y="765" class="c">이미 본 항목 &#183; 구간 시작점</text>
+  <circle class="node" cx="590" cy="740" r="6"/>
+  <text x="590" y="721" text-anchor="middle" class="lb"><tspan class="m" fill="#b0b0b0">12 </tspan>Telegram</text>
+  <circle class="node" cx="800" cy="740" r="6"/>
+  <text x="800" y="721" text-anchor="middle" class="lb"><tspan class="m" fill="#b0b0b0">13 </tspan>볼트</text>
+  <text x="800" y="765" text-anchor="middle" class="c">Obsidian 노트 + 그래프</text>
+  <circle class="node" cx="1010" cy="740" r="6"/>
+  <text x="1010" y="721" text-anchor="middle" class="lb"><tspan class="m" fill="#b0b0b0">14 </tspan>채널 점검</text>
+  <text x="1022" y="765" class="c">복구 &#8594; 교체 &#8594; 끄기</text>
+  <line x1="40" y1="918" x2="1200" y2="918" stroke="#d8d8d8" stroke-width="1"/>
+  <circle cx="52" cy="937" r="4" fill="#ffffff" stroke="#0a0a0a" stroke-width="1.5"/>
+  <text x="64" y="941" class="c">파이프라인 단계</text>
+  <circle cx="160" cy="937" r="4" fill="#0a0a0a"/>
+  <text x="172" y="941" class="c">입력 / 도착점</text>
+  <path class="rail" d="M256,937 L282,937"/>
+  <text x="290" y="941" class="c">다음 회차로 이월</text>
+  <text x="1196" y="941" text-anchor="end" class="c" fill="#8f8f8f">직전 브리프 이후 새로 뜬 것만</text>
+</svg>
